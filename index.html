@@ -239,6 +239,104 @@ details>.dbody{font-size:var(--t2);color:var(--mut);line-height:1.6;padding-bott
   .illo{display:none}
   @page{margin:1.4cm}
 }
+/* ====================== TRAINING GROUND (v8 surface) =====================
+   The ladder screens use the light design language rather than the app's
+   dark chrome. A session is read standing up, outdoors, often in sunlight,
+   which is the one place a dark theme is objectively worse. Scoped to
+   [data-surface="tg"] so nothing else in the app changes.
+   Note: the prototype's headline font is Bahnschrift, which is Windows-only.
+   C2 forbids fetching a web font, so this uses a system stack instead. */
+.tg{--paper:#f0f2f7;--white:#fff;--ink:#171c2e;--mutedb:#536079;--lineb:#dce1ed;
+    --blue:#2446dc;--blue-dark:#122d9f;--lime:#e0ff77;--navy:#132046;
+    --dangerb:#a12838;--okb:#146333;--r:20px;
+    --head:ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif;
+    display:grid;gap:14px;color:var(--ink);font-family:var(--head)}
+:root[data-surface="tg"]{background:#f0f2f7}
+:root[data-surface="tg"] body{background:#f0f2f7;color:#171c2e}
+:root[data-surface="tg"] header{background:#132046}
+:root[data-surface="tg"] header .hbar div{color:#fff}
+:root[data-surface="tg"] header .tabs{background:#fff;border-top:1px solid #dce1ed}
+:root[data-surface="tg"] header .tabs .tab{color:#536079}
+:root[data-surface="tg"] header .tabs .tab.on{background:#e7ebf7;color:#122d9f}
+.tg h1{font-size:clamp(30px,7.4vw,42px);line-height:1.05;letter-spacing:-.03em;margin:4px 0 0;color:var(--ink)}
+.tg h2{font-size:clamp(23px,5.6vw,30px);line-height:1.12;letter-spacing:-.02em;margin:4px 0 0}
+.tg h3{font-size:17px;line-height:1.25;margin:0;color:var(--ink)}
+.tg p{font-size:15.5px;line-height:1.52;color:var(--mutedb);margin:9px 0 0}
+.tg .tg-sub{font-size:14px}
+.tg-head{padding:4px 2px 0}
+.tg-eyebrow{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--blue-dark)}
+.tg-eyebrow.lime{color:#2b3a16;background:var(--lime);display:inline-block;
+ padding:4px 9px;border-radius:7px;letter-spacing:.08em}
+.tg-hero{background:var(--navy);border-radius:var(--r);padding:clamp(18px,5vw,26px);color:#fff}
+.tg-hero h1,.tg-hero h2{color:#fff}
+.tg-hero p{color:#c3cbe0}
+.tg-panel{background:var(--white);border:1px solid var(--lineb);border-radius:var(--r);
+ padding:clamp(16px,4.4vw,22px)}
+.tg-panel.ok{border-color:#9fd3b4;background:#f1fbf5}
+.tg-panel.warn{border-color:#e7b9c0;background:#fdf3f4}
+.tg-panel.ok h3{color:var(--okb)} .tg-panel.warn h3{color:var(--dangerb)}
+.tg-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tg-pill{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:999px;
+ padding:5px 12px;font-size:12.5px;font-weight:650}
+.tg-panel .tg-pill,.tg-head .tg-pill{background:#eef1f8;border-color:var(--lineb);color:var(--mutedb)}
+.tg-btn{display:block;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:13px;
+ background:var(--blue);color:#fff;font-size:16px;font-weight:700;font-family:var(--head);
+ cursor:pointer;text-transform:none;letter-spacing:0}
+.tg-btn.sm{width:auto;min-height:44px;margin:0;padding:0 18px;font-size:14.5px}
+.tg-btn.ghost{background:var(--white);color:var(--blue-dark);border:1px solid var(--lineb)}
+.tg-btn:focus-visible{outline:3px solid #8aa0ff;outline-offset:2px}
+.tg-last{font-size:13.5px;color:var(--mutedb);margin-top:11px}
+.tg-hero .tg-last{color:#9fabc7}
+.tg-win{color:var(--ink);font-weight:600}
+.tg-gate{display:flex;align-items:baseline;gap:9px;margin-top:13px;flex-wrap:wrap}
+.tg-gate strong{font-size:27px;letter-spacing:-.02em}
+.tg-gate span{font-size:14px;color:var(--mutedb)}
+.tg-gatebar{height:8px;border-radius:99px;background:#e3e8f3;margin-top:9px;overflow:hidden}
+.tg-gatebar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.tg-alts{display:grid;gap:8px;margin-top:13px}
+.tg-alt{display:grid;gap:3px;text-align:left;background:#f6f8fc;border:1px solid var(--lineb);
+ border-radius:12px;padding:13px 15px;min-height:58px;color:var(--ink);font-family:var(--head);cursor:pointer}
+.tg-alt strong{font-size:15.5px}
+.tg-alt span{font-size:13.5px;color:var(--mutedb)}
+.tg-alt.off{opacity:.6}
+.tg-rungs{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px}
+.tg-rung{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:12px;
+ background:#f6f8fc;border:1px solid var(--lineb)}
+.tg-rung{padding:0}
+.tg-rung-go{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+ background:none;border:0;padding:12px 13px;min-height:62px;cursor:pointer;font-family:inherit;color:inherit}
+.tg-rung-go:focus-visible{outline:3px solid #8aa0ff;outline-offset:-2px;border-radius:12px}
+.tg-rung-j{font-size:12.5px;color:var(--blue-dark)!important;font-weight:650}
+.tg-rung.on{background:#eef2ff;border-color:#b9c6ff}
+.tg-rung.done{background:#f1fbf5;border-color:#bfe3cd}
+.tg-rung.jumped{background:#fff8ec;border-color:#e8cf9f}
+.tg-rung.jumped .tg-rung-m{color:#8a5a12!important}
+.tg-rung-n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800}
+.tg-rung.done .tg-rung-n{background:var(--okb)}
+.tg-rung-b{display:grid;gap:2px;min-width:0}
+.tg-rung-b strong{font-size:15px}
+.tg-rung-b span{font-size:13px;color:var(--mutedb);line-height:1.4}
+.tg-rung-m{font-weight:650;color:var(--blue-dark)!important}
+.tg-rung.done .tg-rung-m{color:var(--okb)!important}
+.tg-steps{margin:11px 0 0;padding-left:21px;display:grid;gap:9px}
+.tg-steps li{font-size:15px;line-height:1.5;color:var(--ink)}
+.tg-cue{background:var(--lime);color:#2b3a16!important;border-radius:11px;padding:12px 14px;
+ margin-top:13px;font-size:14.5px;font-weight:600}
+.tg-dia{padding:12px}
+.tg-diagram{width:100%;height:auto;display:block;border-radius:14px}
+.tg-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.tg-timer span{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tg form label{display:block;font-size:14.5px;font-weight:650;margin:12px 0 6px;color:var(--ink)}
+.tg form input{width:100%;max-width:150px;min-height:50px;border-radius:11px;border:1px solid var(--lineb);
+ background:#fff;color:var(--ink);font-size:19px;padding:0 13px;font-family:var(--head)}
+.tg form input[aria-invalid="true"]{border-color:var(--dangerb)}
+.tg .tg-err{color:var(--dangerb);font-weight:650}
+.tg .tg-err:empty{display:none}
+.tg-links{display:grid;gap:9px;margin-top:13px}
+</style>
+<style>
 /* Practice surfaces: the app palette with larger, higher-contrast controls.
    The audit measured the old tab targets at ~30px and dim labels at ~3.4:1
    against the dark header; WCAG 2.2 asks for 44px and 4.5:1. */
@@ -1541,7 +1639,7 @@ var ARCH=[
    here; a private build injects real values at build time from a file that is
    never committed. Constraint C10: body metrics are never committed, and
    comments ship too, so nothing about a specific person goes in one. */
-var DEFAULT={weight:null,height:null,waist:null,age:null,goalWeight:null,sprint:1.9,fatigue:5,archetype:null,build:null,done:{},flowDone:{},logs:[],phil:null,swaps:{},weightLog:[],bench:[],matches:[],runs:[],scouts:[],cueLevel:1,daily:{},scenLog:[],theme:"slate",override:false,sessionDur:45,exams:{},reps:[],kit:["wall","cones","rope"],onboarded:false,name:null,why:null,role:null,level:null,years:null,days:4,curricStart:null,curricLog:{},sr:{},onb:null,dlog:[],nig:[],firstTouch:null,guidedLog:[],quickPick:null,quickDone:false,quickScore:null};
+var DEFAULT={weight:null,height:null,waist:null,age:null,goalWeight:null,sprint:1.9,fatigue:5,archetype:null,build:null,done:{},flowDone:{},logs:[],phil:null,swaps:{},weightLog:[],bench:[],matches:[],runs:[],scouts:[],cueLevel:1,daily:{},scenLog:[],theme:"slate",override:false,sessionDur:45,exams:{},reps:[],kit:["wall","cones","rope"],onboarded:false,name:null,why:null,role:null,level:null,years:null,days:4,curricStart:null,curricLog:{},sr:{},onb:null,dlog:[],nig:[],firstTouch:null,guidedLog:[],quickPick:null,quickDone:false,quickScore:null,lad:null};
 
 /* ---- Power-to-weight: the gate every explosive quality sits behind ---- */
 function whtr(){if(!S.waist||!S.height)return null;return S.waist/S.height;}
@@ -1672,7 +1770,7 @@ function viewDash(){
   (isTouch||(!pick&&last)?touchResultCard(state.results,last):'')+
   '<section class="pilot-panel"><h2>Other ways to train</h2>'+
   '<div class="pilot-links"><button class="btn ghost" data-go="skills">Find a drill</button>'+
-  '<button class="btn ghost" data-go="today">View full session plan</button></div></section>');
+  '<button class="btn ghost" data-go="train">Open the ladder</button></div></section>');
  // Today's five. One tap each, no form. Kept on Today because it is the only
  // place they live, and they are training actions rather than metrics.
  var today=new Date().toDateString(),dd=(S.daily||{})[today]||{};
@@ -3374,6 +3472,9 @@ function render(){
   else if(v==="practice")body=viewTouch();
   else if(v==="practice-saved")body=viewTouchSaved();
   else if(v==="track")body=viewTrainingProgress();
+  else if(v==="train")body=viewTrain();
+  else if(v.indexOf("set:")===0)body=viewSet(v.slice(4));
+  else if(v==="set-saved")body=viewSetSaved();
   else if(v==="skills")body=viewSkills();
   else if(v.indexOf("drill:")===0)body=viewDrill(v.slice(6));
   else if(v.indexOf("guided:")===0)body=viewGuided(v.slice(7));
@@ -3431,6 +3532,11 @@ function render(){
   root.appendChild(main);
   bind(v);
   if(v==="practice"||v==="practice-saved")bindTouch();
+  if(v==="train")bindTrain();
+  if(v.indexOf("set:")===0)bindSet(v.slice(4));
+  // The ladder screens carry the light surface; everything else stays dark.
+  document.documentElement.setAttribute("data-surface",
+   (v==="train"||v==="set-saved"||v.indexOf("set:")===0)?"tg":"");
   on("#thm","click",function(){setTheme(nextTheme());render();var t=$("#thm");if(t)t.focus();});
   if(v==="match")bindMatch();
   if(v==="strategy")bindStrategy();
@@ -3528,6 +3634,9 @@ function pageTitle(v){
  if(v.indexOf("guided:")===0){var s=sessionById(v.slice(7));return s?s.name:"Session";}
  if(v==="skills")return "Skills";
  if(v==="practice"||v==="practice-saved")return "First touch";
+ if(v==="train")return "Training ground";
+ if(v==="set-saved")return "Set saved";
+ if(v.indexOf("set:")===0){var ld=ladDrillById(v.slice(4));return ld?ld.d.name:"Set";}
  if(v.indexOf("partner:")===0){var p=partnerById(v.slice(8));return p?p.n:"Partner work";}
  if(v.indexOf("read:")===0){var r=casById(v.slice(5));return r?r.n:"Live read";}
  if(HUBS[v])return HUBS[v].n;
@@ -3549,6 +3658,7 @@ function tabFor(v){
  var base=v.split(":")[0];
  if(["home","practice","practice-saved"].indexOf(base)>=0)return "home";
  if(["train","read","track","more"].indexOf(base)>=0)return base;
+ if(["set","set-saved"].indexOf(base)>=0)return "train";
  for(var k in TABMAP)if(TABMAP[k].indexOf(base)>=0)return k;
  return null;
 }
@@ -5030,8 +5140,19 @@ function bindStart(step){
    are declared here only so the raw template runs. v7.3 and v7.4 both shipped
    reading "7.2" on every screen, because the build stamped BUILTON and left
    APPVER alone — so there was no way to tell a new build from an old one. */
-var BUILTON="27 Nov 18:17";var APPVER="7.8";
+var BUILTON="28 Nov 00:50";var APPVER="7.9";
 var CHANGELOG=[
+ {v:"7.9",d:"28 Nov 2026",head:"The ladder — a session that climbs instead of a list that sits there",
+  New:[
+   ["Five rungs instead of a drill list","One objective, five levels, and four interchangeable drills on every rung. You climb by hitting the standard twice on two different drills, not by waiting a week. The whole ladder is visible so you can see what is coming."],
+   ["The decision rungs","L1 and L2 can be rehearsed. From L3 the answer arrives late — a call, a shoulder-check, a signal — so you have to read it first and fix it on the spot, which is the part that separates players."],
+   ["Four ways to train every rung","Same standard, different equipment: wall, partner, markers, or nothing but a ball. Swap whenever it goes stale or the wall is taken."],
+   ["It tells you why you missed","Score under the standard and the drill names the usual cause, so the next set has something to fix rather than more reps of the same fault."],
+   ["Stand on any rung","Tap a level to jump straight to it. Rungs entered that way are labelled, so a later score is never mistaken for a gate you earned."]],
+  Fixed:[
+   ["The plan now follows the goal you picked","You chose first touch and the session handed you Close Control, because the planner picked by fewest-logged-entries and never read your choice. It reads it now."]],
+  Open:[["First touch only, for now","The ladder is built end to end for one objective. The others follow once this one has been trained on."],
+        ["Setup diagrams, not animations","Every ladder drill shows a schematic of where things go. Per-drill movement animation is the next pass."]]},
  {v:"7.8",d:"28 Nov 2026",head:"A first touch you can actually measure",
   New:[
    ["First-touch practice","Pick the setup you have — wall, partner, or a ball and two markers — run 20 attempts against one success rule and record the count. Each setup keeps its own baseline, because comparing a wall to a partner is not a comparison."],
@@ -7089,6 +7210,12 @@ function dayShape(){return DAYSHAPE[new Date().getDay()];}
 /* Lowest-owned capability wins the focus, so the session goes where the gap
    is rather than where you are comfortable. */
 function focusCapability(){
+ /* The goal the player chose outranks the model's own guess. Picking purely
+    by fewest-logged-entries handed a player who asked for FIRST TOUCH a close
+    control session, which is the quickest possible way to teach them that the
+    app is not listening. The guess still runs when nothing has been chosen. */
+ var q=quickById(S.quickPick);
+ if(q&&q.dom&&CAPABILITY[q.dom])return q.dom;
  var best=null,bestN=99;
  for(var k in CAPABILITY){
   var pr=capProgress(k);
@@ -9761,6 +9888,519 @@ function viewDrill(arg){
  window.__TTOTAL=5;
  return d;
 }
+/* ==========================================================================
+   THE LADDER — the session model
+   --------------------------------------------------------------------------
+   The old plan was a list: five blocks, a coupling score per row, a paragraph
+   of justification, and nothing to press. It told you about a session instead
+   of running one, and it picked its target by whichever capability had the
+   fewest log entries — so a player who asked for first touch was handed close
+   control. This replaces it.
+
+   One OBJECTIVE. Five LEVELS. Three or four interchangeable DRILLS per level.
+
+     L1  unopposed, you set the ball yourself
+     L2  moving, someone else sets the tempo
+     L3  the answer arrives late          <- a decision enters the rep
+     L4  opposed, or time taken away
+     L5  match scenario, scored
+
+   Why a ladder rather than a bank:
+
+   PARETO. The app already scores every drill for match coupling, 0-6. That is
+   the 20 percent. A ladder rung only ever holds work that scores 3 or better,
+   so volume cannot leak into drills that do not transfer.
+
+   HARDER THAN THE MATCH. L4 and L5 remove time and space the real game gives
+   back. A player who can do it with two seconds has three in a match.
+
+   DEBUG LIVE. From L3 the correct action is not knowable when the rep starts.
+   You read a cue, then solve. Pattern execution stops at L2 on purpose,
+   because a rehearsed pattern is not a skill under pressure.
+
+   VARIETY. Every rung carries several drills with the SAME win condition and
+   different equipment. Staleness is a real failure mode for a solo player, and
+   so is being unable to train because the wall is taken.
+
+   A GATE, NOT A SCHEDULE. You climb when you hit the standard, not when a
+   week elapses. The standard loosens as the rung gets harder, because 9 of 12
+   unopposed and 6 of 12 against a defender are the same achievement.
+   ========================================================================= */
+
+var LADDER_ATTEMPTS = 12;
+
+/* kit: what the player must have. Checked against S.kit so a rung never
+   offers work the player cannot do today. */
+var LKIT = {
+ solo:   "Ball",
+ markers:"Ball, two markers",
+ wall:   "Ball, a wall",
+ wallm:  "Ball, a wall, two markers",
+ partner:"Ball, a partner",
+ clock:  "Ball, two markers, a timer"
+};
+
+var LADDER = {
+ firstTouch: {
+  name: "First touch",
+  goal: "A first touch that buys you a yard",
+  why: "Almost everything downstream is throttled by this. A touch that buys a yard turns a rushed decision into an unhurried one.",
+  unit: "clean exits",
+  /* A clean exit, stated once and never restated differently, so a result in
+     week one and a result in week nine mean the same thing. */
+  win: "The ball leaves your foot on your intended line, finishes inside one stride, and you did not need a second touch to rescue it.",
+  levels: [
+  /* ---------------------------------------------------------------- L1 */
+  {n:1, title:"Set the surface", pass:9,
+   aim:"Decide where the ball goes before it arrives, and use the foot that lets you keep moving.",
+   gain:"The contact itself. No pressure, no tempo, nothing to read — so there is nowhere to hide a bad surface.",
+   drills:[
+    {id:"l1-backfoot", name:"Back-foot exit", kit:"wallm", min:6,
+     setup:"Two metres from the wall. One marker a stride outside each foot.",
+     steps:["Pass firmly into the wall and recover into a half-open stance — one shoulder toward the wall, not square to it.",
+            "Receive with the foot FURTHEST from the wall and send the ball past the near marker.",
+            "Six exits each side. Alternate every rep so neither foot gets the easy half."],
+     cue:"Open the hips before the ball arrives, not as it hits your foot.",
+     fail:"If the ball squirts square, you turned your hips after contact instead of before it."},
+    {id:"l1-twogate", name:"Two-gate kill", kit:"wallm", min:6,
+     setup:"Two one-metre gates, one on each side of you, a stride ahead. Wall two metres away.",
+     steps:["Pass into the wall. Before the rebound reaches you, pick the gate.",
+            "One touch through the chosen gate. The ball must finish inside the next stride.",
+            "Six through each gate. You choose — but you must commit before the ball arrives."],
+     cue:"Pick early and be wrong rather than late and right. Late is what gets punished.",
+     fail:"If you are changing your mind mid-contact, the touch gets heavy every time."},
+    {id:"l1-cushion", name:"Thigh and chest set", kit:"solo", min:5,
+     setup:"Open space. No wall needed.",
+     steps:["Throw the ball up to head height. Take it on the chest or thigh and set it down into one controlled ground touch.",
+            "The ground touch must put the ball a stride in front of you, on your chosen side.",
+            "Twelve sets, alternating which side you set it to."],
+     cue:"Relax the surface on contact. A rigid chest returns the ball to the opponent.",
+     fail:"If it bounces away, you met the ball instead of withdrawing with it."},
+    {id:"l1-sole", name:"Sole receive and roll out", kit:"markers", min:5,
+     setup:"Two markers three metres apart. Ball at your feet.",
+     steps:["Roll the ball firmly across your body, chase it, and kill it under the sole.",
+            "From the kill, roll it out immediately to the opposite marker in one movement.",
+            "Twelve. The kill and the exit are one action, not two."],
+     cue:"The sole stops the ball; the same foot sends it. Do not reset between them.",
+     fail:"If you need a second touch to get it going again, you stopped it dead under your body."}
+   ]},
+  /* ---------------------------------------------------------------- L2 */
+  {n:2, title:"Receive on the move", pass:9,
+   aim:"Take the ball while you are already travelling, at a tempo you do not control.",
+   gain:"A static first touch is a different skill from a moving one. This is where most solo practice quietly stops.",
+   drills:[
+    {id:"l2-arrive", name:"Arrive and exit", kit:"wallm", min:7,
+     setup:"Wall. A marker four metres back, two gate markers a stride either side of you.",
+     steps:["Start at the back marker. Pass into the wall as you set off toward it.",
+            "Take the rebound while still moving forward and exit through either gate without slowing.",
+            "Jog back to the start marker and go again. Twelve."],
+     cue:"Your feet should never stop. Decelerating to receive is the habit this is removing.",
+     fail:"If you have to stop to control it, the pass into the wall was too firm for the distance."},
+    {id:"l2-sideon", name:"Side-on runner", kit:"wallm", min:7,
+     setup:"Run a line parallel to the wall, three metres out. Two gates along your path.",
+     steps:["Jogging along the line, play into the wall at an angle ahead of you.",
+            "Receive across your body with the far foot and carry on through the next gate.",
+            "Six each direction, so both feet get the far-foot job."],
+     cue:"Receive across your body, not in front of it. The ball should cross your standing foot.",
+     fail:"If the ball ends up behind you, you let it come too far before touching it."},
+    {id:"l2-feed", name:"Varied partner feed", kit:"partner", min:8,
+     setup:"Partner six metres away. Two gates either side of you.",
+     steps:["Partner varies pace and height every feed — firm, soft, bouncing, driven — without telling you which.",
+            "You move onto every ball and exit through a gate in one touch.",
+            "Twelve feeds. The variety is the point; a predictable feed trains nothing."],
+     cue:"Adjust your feet to the ball's pace in the last metre, not in the first five.",
+     fail:"If the soft ones are the ones you get wrong, you are waiting rather than going to meet it."},
+    {id:"l2-shuttle", name:"Marker shuttle touch", kit:"markers", min:6,
+     setup:"Three markers in a line, four metres apart. No wall or partner needed.",
+     steps:["Drive the ball firmly from the end marker toward the far one and sprint after it.",
+            "Catch it with one touch before it passes the far marker and turn out at an angle.",
+            "Twelve, alternating the turn-out side."],
+     cue:"Get there early enough to choose the surface. Arriving late means the ball chooses for you.",
+     fail:"If you are stretching to reach it, your first step after the drive was too slow."}
+   ]},
+  /* ---------------------------------------------------------------- L3 */
+  {n:3, title:"The answer arrives late", pass:8,
+   aim:"You do not know where the ball is going until it is already travelling toward you.",
+   gain:"In a game nobody tells you where the ball is going before it gets to you — the picture is still changing while it travels. L1 and L2 can be rehearsed. From here you have to read it first and fix it on the spot, which is the part that actually separates players.",
+   drills:[
+    {id:"l3-call", name:"Called gate", kit:"partner", min:8,
+     setup:"Two gates set diagonally ahead of you. Partner six metres away.",
+     steps:["Partner feeds, and calls LEFT or RIGHT only once the ball has left their foot.",
+            "Glance at the called gate, set your body, and take the first touch through it.",
+            "Twelve. Partner mixes the calls so no rhythm forms."],
+     cue:"Look at the gate, then at the ball. In that order, and in the same breath.",
+     fail:"If you are beaten by the call, you had already committed your hips — which is the exact habit L1 and L2 build and this rung has to break."},
+    {id:"l3-shoulder", name:"Shoulder-check wall", kit:"wallm", min:8,
+     setup:"Wall two metres away, two gates behind you at an angle. Place a marker behind each gate.",
+     steps:["Before every pass into the wall, check over one shoulder and note which marker you can see.",
+            "Take the rebound out through the gate on THAT side.",
+            "Move one marker every few reps so the answer keeps changing. Twelve."],
+     cue:"The scan happens before the ball is played, never while it is arriving.",
+     fail:"If you are turning to look as it arrives, your touch will always be late."},
+    {id:"l3-colour", name:"Late-cue exit", kit:"clock", min:7,
+     setup:"Two gates either side. A phone propped up running a random timer, or a partner clapping.",
+     steps:["Play into the wall, or drive and chase in open space.",
+            "On the beep or the clap, exit through the gate on your WEAKER side; with no signal, exit on the strong side.",
+            "Twelve reps with the signal firing at random."],
+     cue:"Keep the body neutral until the signal. Pre-leaning is how you get read in a game.",
+     fail:"If you are slow on the signal reps, you were guessing rather than staying open."},
+    {id:"l3-twoball", name:"Two-ball decision", kit:"markers", min:7,
+     setup:"Two balls, three metres apart in front of you. Two gates behind them.",
+     steps:["Close your eyes, count two, open them and immediately go to whichever ball you see first.",
+            "One touch out through the gate furthest from that ball.",
+            "Reset both balls to new positions every rep. Twelve."],
+     cue:"Decide while you are still moving toward it, not standing over it.",
+     fail:"If you are stopping to think, you are solving the problem after arrival instead of during it."}
+   ]},
+  /* ---------------------------------------------------------------- L4 */
+  {n:4, title:"Time taken away", pass:7,
+   aim:"Do the same thing with less space, less time, or someone trying to take it.",
+   gain:"A touch that works with three seconds is not the touch you need. This is where it either holds or it does not.",
+   drills:[
+    {id:"l4-press", name:"Live press receive", kit:"partner", min:9,
+     setup:"Partner behind you as a defender. A third feed, or a wall, supplies the ball.",
+     steps:["Partner presses from the moment the ball is played, aiming to touch it.",
+            "Your first touch must take you out of the press and keep the ball inside one stride.",
+            "Twelve. Swap roles if your partner is also training."],
+     cue:"Feel where they are before the ball comes, then take your touch away from that shoulder.",
+     fail:"If you keep getting robbed, you are controlling the ball first and looking second."},
+    {id:"l4-shrink", name:"Shrinking box", kit:"markers", min:8,
+     setup:"A four-metre box. After every three reps, move the markers in half a metre.",
+     steps:["Drive into the wall, or throw the ball up, and receive inside the box.",
+            "The touch must stay inside the box. A ball that crosses a line is a miss.",
+            "Twelve reps. By the end the box should feel genuinely too small."],
+     cue:"Shorten the contact as the space shrinks. Same surface, less follow-through.",
+     fail:"If misses only appear at the smallest size, your touch has one weight instead of a range."},
+    {id:"l4-twosec", name:"Two-second rule", kit:"clock", min:8,
+     setup:"Open space, two gates. A timer you can hear, or count aloud.",
+     steps:["From the moment the ball touches your foot you have two seconds to exit through a gate and stop it.",
+            "Over two seconds is a miss even if the touch was clean.",
+            "Twelve. Count out loud so you cannot quietly give yourself longer."],
+     cue:"The exit is part of the first touch, not a second action after it.",
+     fail:"If you are clean but slow, you are taking a touch to control and then a touch to go."},
+    {id:"l4-blind", name:"Blind-side feed", kit:"partner", min:8,
+     setup:"Partner behind your shoulder, out of sight. Two gates ahead.",
+     steps:["Partner plays the ball past you from behind without warning.",
+            "React, get to it, and take it through a gate in one touch.",
+            "Twelve, alternating the side they play from."],
+     cue:"First movement is the feet, not the head. Turning to look costs you the yard.",
+     fail:"If you are always a step late, you are waiting to see it rather than moving to where it must be."}
+   ]},
+  /* ---------------------------------------------------------------- L5 */
+  {n:5, title:"Match scenario", pass:6,
+   aim:"Do it inside a sequence that has a consequence, with the next action already decided.",
+   gain:"A first touch is never the whole action in a game. It is the thing that makes the next action possible or impossible.",
+   drills:[
+    {id:"l5-receive-turn-play", name:"Receive, turn, play", kit:"wallm", min:10,
+     setup:"Wall behind you. Two target gates eight metres ahead, left and right.",
+     steps:["Back to the wall, play it in, receive the rebound on the half-turn.",
+            "Second touch takes you away; third touch passes into one of the two gates.",
+            "A rep only scores if the pass arrives inside the gate. Twelve."],
+     cue:"The first touch decides which gate is on. Choose the touch that leaves both available.",
+     fail:"If you can only ever hit one gate, your first touch is closing your own options."},
+    {id:"l5-press-escape", name:"Press, escape, finish", kit:"partner", min:10,
+     setup:"Partner presses. A goal, a wall target, or two markers as a target, twelve metres away.",
+     steps:["Receive under the press, escape with your first two touches, finish at the target.",
+            "Only a finish that beats the target counts. A clean escape with a poor finish is a miss.",
+            "Twelve reps."],
+     cue:"Escape toward the target, not away from the defender. Those are different directions.",
+     fail:"If you escape well and finish badly, you are buying the yard and then spending it."},
+    {id:"l5-threeaction", name:"Three-action chain", kit:"markers", min:9,
+     setup:"Four markers as a rough diamond, ten metres across. Solo.",
+     steps:["Drive the ball into the diamond, chase and receive on the move.",
+            "Chain three decided actions: touch out, carry across, strike through the far gate — all under five seconds.",
+            "Twelve. Vary which side you enter from every rep."],
+     cue:"Decide the third action before the first touch. That is what a match asks of you.",
+     fail:"If the chain breaks in the middle, you are deciding one action at a time."},
+    {id:"l5-scored-game", name:"Scored small game", kit:"partner", min:12,
+     setup:"Any small-sided game you can get, or a 1v1 to two small goals.",
+     steps:["Count only your receptions under pressure where the first touch kept a pass available.",
+            "Twelve opportunities, or as many as the game gives you — record the number you got.",
+            "Have the partner or an onlooker count if you can. Your own count is worth less."],
+     cue:"This is the only rung that tests transfer. Everything below predicts it; this measures it.",
+     fail:"A gap between your L4 score and this one is the honest size of the work still left."}
+   ]}
+  ]
+ }
+};
+
+/* ---- LADDER ENGINE -------------------------------------------------------
+   State lives at S.lad and is the only thing that decides what you are shown.
+
+     S.lad = {obj, lvl, sets:[{o,l,d,s,n,at}], draft:{d,at}|null}
+
+   s is the score, n the attempts it was out of. Both are stored because the
+   attempt count is allowed to change later and a result that does not carry
+   its own denominator becomes unreadable the moment it does.
+   -------------------------------------------------------------------------*/
+function ladFresh(){return {obj:"firstTouch",lvl:1,sets:[],draft:null,forced:{}};}
+function ladState(){
+ var l=S.lad;
+ if(!l||typeof l!=="object")return ladFresh();
+ var obj=LADDER[l.obj]?l.obj:"firstTouch";
+ var sets=Array.isArray(l.sets)?l.sets.filter(function(x){
+  return x&&LADDER[x.o]&&typeof x.s==="number"&&x.s>=0&&typeof x.n==="number"&&x.n>0&&
+   x.s<=x.n&&isFinite(x.at)&&x.at>0&&x.at<=864e13;
+ }):[];
+ var lvl=Math.max(1,Math.min(5,parseInt(l.lvl,10)||1));
+ var draft=(l.draft&&ladDrillById(l.draft.d))?l.draft:null;
+ var forced=(l.forced&&typeof l.forced==="object")?l.forced:{};
+ return {obj:obj,lvl:lvl,sets:sets,draft:draft,forced:forced};
+}
+function ladSave(st){
+ var prev=S.lad;
+ S.lad=st;
+ if(save())return true;
+ S.lad=prev;return false;
+}
+function ladObj(st){return LADDER[(st||ladState()).obj];}
+function ladLevel(st,n){var o=ladObj(st);return o.levels[Math.max(0,Math.min(o.levels.length-1,n-1))];}
+function ladDrillById(id){
+ for(var k in LADDER){var ls=LADDER[k].levels;
+  for(var i=0;i<ls.length;i++)for(var j=0;j<ls[i].drills.length;j++)
+   if(ls[i].drills[j].id===id)return {o:k,l:ls[i].n,lev:ls[i],d:ls[i].drills[j]};}
+ return null;
+}
+/* Equipment gate. A rung that offers work the player cannot do today is just
+   a list of reasons not to train, so unavailable drills are shown last and
+   labelled rather than hidden -- hiding them loses the reason to get a wall. */
+function ladKitOk(kit){
+ var have=S.kit||[];
+ if(kit==="partner")return have.indexOf("partner")>=0;
+ if(kit==="wall"||kit==="wallm")return have.indexOf("wall")>=0;
+ return true; // solo, markers and clock need nothing the player lacks
+}
+function ladSetsAt(st,lvl){
+ return st.sets.filter(function(x){return x.o===st.obj&&x.l===lvl;});
+}
+/* THE GATE. Two sets at or above the standard, on at least two DIFFERENT
+   drills at that rung. One drill twice proves you have learned that drill;
+   two drills proves you have the quality the rung is for. */
+function ladGate(st,lvl){
+ var lev=ladLevel(st,lvl),need=lev.pass;
+ var hits=ladSetsAt(st,lvl).filter(function(x){return x.s/x.n>=need/LADDER_ATTEMPTS;});
+ var drills={};hits.forEach(function(x){drills[x.d]=true;});
+ var distinct=Object.keys(drills).length;
+ return {need:need,hits:hits.length,distinct:distinct,
+         passed:hits.length>=2&&distinct>=2,
+         best:ladSetsAt(st,lvl).reduce(function(a,x){return Math.max(a,x.s);},0)};
+}
+function ladPromote(st){
+ while(st.lvl<5&&ladGate(st,st.lvl).passed)st.lvl++;
+ return st;
+}
+/* Rotation, so the same drill is not served two sessions running. Variety is
+   not decoration here: a solo player who meets the same four drills every
+   session stops training long before the drills stop working. */
+function ladPick(st){
+ var lev=ladLevel(st,st.lvl);
+ var ok=lev.drills.filter(function(d){return ladKitOk(d.kit);});
+ var pool=ok.length?ok:lev.drills;
+ var recent={};
+ st.sets.slice(-3).forEach(function(x){recent[x.d]=true;});
+ var fresh=pool.filter(function(d){return !recent[d.id];});
+ return (fresh.length?fresh:pool)[0];
+}
+function ladLast(st,drillId){
+ for(var i=st.sets.length-1;i>=0;i--)if(st.sets[i].d===drillId)return st.sets[i];
+ return null;
+}
+function logLadderSet(drillId,score){
+ var st=ladState(),f=ladDrillById(drillId);
+ if(!f)return false;
+ st.sets=st.sets.concat([{o:f.o,l:f.l,d:drillId,s:score,n:LADDER_ATTEMPTS,at:Date.now()}]).slice(-400);
+ st.draft=null;
+ var before=st.lvl;
+ ladPromote(st);
+ if(!ladSave(st))return false;
+ // The drill bank's own log still gets the rep, so coverage, staleness and
+ // the limiter keep working off one source rather than two.
+ if(typeof logRep==="function")logRep(f.o==="firstTouch"?"receive":"wallpass",LADDER_ATTEMPTS,Math.max(1,Math.min(5,Math.round(score/LADDER_ATTEMPTS*5))));
+ return {promoted:st.lvl>before,level:st.lvl};
+}
+
+/* ---- v8 surface ---------------------------------------------------------- */
+function tgPill(t){return '<span class="tg-pill">'+esc(t)+'</span>';}
+/* A schematic of the setup, drawn from the kit. It is not an animation of the
+   movement -- those are per-drill and come next -- but it answers the question
+   that actually stops a session starting, which is where things go. */
+function ladDiagram(d){
+ var W=320,H=150,g='<rect x="0" y="0" width="320" height="150" rx="14" fill="#e7ebf5"/>';
+ var wall=(d.kit==="wall"||d.kit==="wallm");
+ if(wall)g+='<rect x="18" y="26" width="10" height="98" rx="3" fill="#132046"/>'+
+   '<text x="23" y="140" fill="#536079" font-size="11" text-anchor="middle">wall</text>';
+ if(d.kit==="partner")g+='<circle cx="36" cy="75" r="11" fill="#132046"/>'+
+   '<text x="36" y="104" fill="#536079" font-size="11" text-anchor="middle">partner</text>';
+ var px=wall||d.kit==="partner"?150:80;
+ g+='<circle cx="'+px+'" cy="75" r="12" fill="#2446dc"/>'+
+    '<text x="'+px+'" y="104" fill="#536079" font-size="11" text-anchor="middle">you</text>';
+ if(d.kit!=="solo"){ // gates / markers
+  [46,104].forEach(function(y){
+   g+='<circle cx="'+(px+62)+'" cy="'+y+'" r="5" fill="#a12838"/>'+
+      '<circle cx="'+(px+92)+'" cy="'+y+'" r="5" fill="#a12838"/>';});
+  g+='<path d="M'+(px+14)+' 75 L'+(px+74)+' 48" stroke="#2446dc" stroke-width="2.5" fill="none" stroke-dasharray="5 4" marker-end="url(#tgar)"/>'+
+     '<path d="M'+(px+14)+' 75 L'+(px+74)+' 102" stroke="#2446dc" stroke-width="2.5" fill="none" stroke-dasharray="5 4" marker-end="url(#tgar)"/>'+
+     '<text x="'+(px+78)+'" y="26" fill="#536079" font-size="11">exit gates</text>';
+ }
+ if(wall)g+='<path d="M'+(px-14)+' 69 L36 69" stroke="#132046" stroke-width="2" fill="none" marker-end="url(#tgar2)"/>'+
+   '<path d="M34 83 L'+(px-14)+' 83" stroke="#536079" stroke-width="2" fill="none" stroke-dasharray="4 4" marker-end="url(#tgar2)"/>';
+ return '<svg class="tg-diagram" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Setup diagram: '+esc(d.setup)+'">'+
+  '<defs><marker id="tgar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">'+
+  '<path d="M0 0 L8 4 L0 8 z" fill="#2446dc"/></marker>'+
+  '<marker id="tgar2" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">'+
+  '<path d="M0 0 L8 4 L0 8 z" fill="#536079"/></marker></defs>'+g+'</svg>';
+}
+function ladForced(st,n){return !!(st.forced&&st.forced[n]);}
+/* Any rung can be stood on directly. The gate is the honest route and it is
+   still shown, but an app you cannot walk through is an app you cannot test,
+   and a player who already owns a quality should not have to prove it twice.
+   A rung entered this way is labelled so a later result is not misread as a
+   gate that was earned. */
+function ladRungRow(st,lev){
+ var gate=ladGate(st,lev.n),here=st.lvl===lev.n,done=st.lvl>lev.n;
+ var state=done?"Cleared"
+  :here?(ladForced(st,lev.n)?"Jumped to — gate not cleared"
+   :"Clear "+gate.need+" of "+LADDER_ATTEMPTS+" twice, on two different drills · "+gate.distinct+" of 2 so far")
+  :"Opens at "+gate.need+" of "+LADDER_ATTEMPTS;
+ return '<li class="tg-rung'+(here?" on":"")+(done?" done":"")+(ladForced(st,lev.n)?" jumped":"")+'">'+
+  '<button class="tg-rung-go" data-lad-level="'+lev.n+'"'+(here?' aria-current="step"':'')+'>'+
+  '<span class="tg-rung-n">'+(done?"✓":lev.n)+'</span>'+
+  '<span class="tg-rung-b"><strong>'+esc(lev.title)+'</strong>'+
+  '<span>'+esc(lev.aim)+'</span>'+
+  '<span class="tg-rung-m">'+esc(state)+'</span>'+
+  (here?'':'<span class="tg-rung-j">Tap to stand on this rung</span>')+
+  '</span></button></li>';
+}
+function bindTrain(){
+ document.querySelectorAll("[data-lad-level]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var n=parseInt(b.getAttribute("data-lad-level"),10),st=ladState();
+   if(n===st.lvl)return;
+   st.forced=st.forced||{};
+   // Only flag it when the gate genuinely has not been cleared.
+   if(!ladGate(st,Math.max(1,n-1)).passed&&n>1)st.forced[n]=true;
+   else delete st.forced[n];
+   st.lvl=n;st.draft=null;
+   if(ladSave(st)){render();}
+   else toast("Could not change level. Try again.");
+  });
+ });
+}
+function viewTrain(){
+ var st=ladState(),o=ladObj(st),lev=ladLevel(st,st.lvl),gate=ladGate(st,st.lvl);
+ var pick=st.draft?ladDrillById(st.draft.d).d:ladPick(st);
+ var last=ladLast(st,pick.id);
+ var alts=lev.drills.filter(function(d){return d.id!==pick.id;});
+ var d=el('<div class="tg">'+
+  '<section class="tg-head"><span class="tg-eyebrow">Level '+lev.n+' of 5 · '+esc(o.name)+'</span>'+
+  '<h1>'+esc(lev.title)+'</h1><p>'+esc(lev.aim)+'</p></section>'+
+
+  '<section class="tg-hero"><span class="tg-eyebrow lime">'+(st.draft?"Resume this set":"Today’s drill")+'</span>'+
+  '<h2>'+esc(pick.name)+'</h2><p>'+esc(lev.gain)+'</p>'+
+  '<div class="tg-pills">'+tgPill(LKIT[pick.kit])+tgPill(pick.min+" min")+tgPill(LADDER_ATTEMPTS+" attempts")+'</div>'+
+  '<button class="tg-btn" data-go="set:'+pick.id+'">'+(st.draft?"Resume set":"Start set")+' →</button>'+
+  (last?'<p class="tg-last">Last time: '+last.s+' of '+last.n+' · '+esc(touchDate(last.at))+'</p>':'')+
+  '</section>'+
+
+  '<section class="tg-panel"><h3>The standard on this rung</h3>'+
+  '<p class="tg-win">'+esc(o.win)+'</p>'+
+  '<div class="tg-gate"><strong>'+gate.need+' of '+LADDER_ATTEMPTS+'</strong>'+
+  '<span>twice, on two different drills. '+gate.distinct+' of 2 done.</span></div>'+
+  '<div class="tg-gatebar"><i style="width:'+Math.round(Math.min(1,gate.distinct/2)*100)+'%"></i></div>'+
+  '</section>'+
+
+  '<section class="tg-panel"><h3>Other ways to train this rung</h3>'+
+  '<p class="tg-sub">Same standard, different setup. Swap whenever it goes stale or the wall is taken.</p>'+
+  '<div class="tg-alts">'+alts.map(function(a){
+    var ok=ladKitOk(a.kit);
+    return '<button class="tg-alt'+(ok?"":" off")+'" data-go="set:'+a.id+'">'+
+     '<strong>'+esc(a.name)+'</strong><span>'+esc(LKIT[a.kit])+' · '+a.min+' min'+(ok?"":" · you don’t have this yet")+'</span></button>';
+   }).join("")+'</div></section>'+
+
+  '<section class="tg-panel"><h3>The whole ladder</h3>'+
+  '<p class="tg-sub">'+esc(o.goal)+'</p>'+
+  '<ul class="tg-rungs">'+o.levels.map(function(L){return ladRungRow(st,L);}).join("")+'</ul>'+
+  '</section>'+
+
+  '<section class="tg-panel"><h3>Everything else</h3>'+
+  '<div class="tg-links"><button class="tg-btn ghost" data-go="skills">Drill library</button>'+
+  '<button class="tg-btn ghost" data-go="today">Old session plan</button></div></section>'+
+ '</div>');
+ return d;
+}
+function viewSet(id){
+ var f=ladDrillById(id);
+ if(!f)return el('<div class="card">That drill is not on the ladder.</div>');
+ var st=ladState(),o=LADDER[f.o],d=f.d,last=ladLast(st,id);
+ return el('<div class="tg">'+
+  '<section class="tg-head"><span class="tg-eyebrow">Level '+f.l+' · '+esc(f.lev.title)+'</span>'+
+  '<h1>'+esc(d.name)+'</h1>'+
+  '<div class="tg-pills">'+tgPill(LKIT[d.kit])+tgPill(d.min+" min")+tgPill(LADDER_ATTEMPTS+" attempts")+'</div></section>'+
+  '<section class="tg-panel tg-dia">'+ladDiagram(d)+'</section>'+
+  '<section class="tg-panel"><h3>Set up</h3><p>'+esc(d.setup)+'</p></section>'+
+  '<section class="tg-panel"><h3>Run it</h3><ol class="tg-steps">'+
+   d.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol>'+
+   '<p class="tg-cue"><strong>One cue</strong> · '+esc(d.cue)+'</p></section>'+
+  '<section class="tg-panel"><h3>What counts</h3><p class="tg-win">'+esc(o.win)+'</p>'+
+   '<p class="tg-sub">Clear '+f.lev.pass+' of '+LADDER_ATTEMPTS+' to stand on this rung.</p></section>'+
+  '<section class="tg-panel"><h3>The timer</h3>'+
+   '<div class="tg-timer"><span id="ladTime">'+(d.min<10?"0":"")+d.min+':00</span>'+
+   '<button class="tg-btn sm" id="ladPlay">Start timer</button></div></section>'+
+  '<section class="tg-panel"><h3>Your score</h3>'+
+   '<form id="ladForm" novalidate><label for="ladCount">'+esc(o.unit)+' out of '+LADDER_ATTEMPTS+'</label>'+
+   '<input id="ladCount" type="number" min="0" max="'+LADDER_ATTEMPTS+'" step="1" inputmode="numeric" aria-describedby="ladMsg">'+
+   '<p id="ladMsg" role="alert" class="tg-err"></p>'+
+   '<button class="tg-btn" type="submit">Save set</button></form>'+
+   (last?'<p class="tg-last">Last time: '+last.s+' of '+last.n+'</p>':'')+
+  '</section>'+
+  '<button class="tg-btn ghost" data-go="train">Back to the ladder</button></div>');
+}
+function viewSetSaved(){
+ var st=ladState(),last=st.sets[st.sets.length-1];
+ if(!last)return viewTrain();
+ var f=ladDrillById(last.d),lev=ladLevel(st,last.l),gate=ladGate(st,last.l);
+ var hit=last.s>=lev.pass, climbed=st.lvl>last.l;
+ return el('<div class="tg">'+
+  '<section class="tg-hero"><span class="tg-eyebrow lime">Set saved</span>'+
+  '<h1>'+last.s+' of '+last.n+'</h1><p>'+esc(f.d.name)+' · level '+last.l+'</p></section>'+
+  (climbed?'<section class="tg-panel ok"><h3>Rung cleared — you are on level '+st.lvl+'</h3>'+
+    '<p>'+esc(ladLevel(st,st.lvl).aim)+'</p></section>'
+   :hit?'<section class="tg-panel ok"><h3>Standard met</h3><p>One more at '+lev.pass+
+    ' or better, on a different drill, and the rung opens. '+gate.distinct+' of 2 done.</p></section>'
+   :'<section class="tg-panel warn"><h3>Under the standard — '+lev.pass+' of '+LADDER_ATTEMPTS+' needed</h3>'+
+    '<p><strong>The usual reason:</strong> '+esc(f.d.fail)+'</p>'+
+    '<p class="tg-sub">That is the thing to fix before the number moves. Repeat this drill, or swap to another on the same rung.</p></section>')+
+  '<div class="tg-links"><button class="tg-btn" data-go="train">Back to the ladder</button>'+
+  '<button class="tg-btn ghost" data-go="set:'+last.d+'">Go again</button></div></div>');
+}
+function bindSet(id){
+ var f=ladDrillById(id);if(!f)return;
+ var msg=$("#ladMsg");
+ function tell(t){if(msg)msg.textContent=t;}
+ // Mark the set as started so leaving the page and coming back resumes it.
+ var st0=ladState();
+ if(!st0.draft||st0.draft.d!==id){st0.draft={d:id,at:Date.now()};ladSave(st0);}
+ var left=f.d.min*60,iv=null;
+ function paint(){var m=Math.floor(left/60),s=left%60,t=$("#ladTime");
+  if(t)t.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+ on("#ladPlay","click",function(){
+  if(iv){clearInterval(iv);iv=null;this.textContent="Resume timer";return;}
+  this.textContent="Pause timer";
+  iv=setInterval(function(){left--;paint();if(left<=0){clearInterval(iv);iv=null;beep();}},1000);
+ });
+ on("#ladForm","submit",function(ev){
+  ev.preventDefault();
+  var input=$("#ladCount"),n=input.valueAsNumber;
+  if(typeof n!=="number"||isNaN(n)||n!==Math.round(n)||n<0||n>LADDER_ATTEMPTS){
+   input.setAttribute("aria-invalid","true");
+   tell("Enter a whole number from 0 to "+LADDER_ATTEMPTS+".");input.focus();return;
+  }
+  if(iv){clearInterval(iv);iv=null;}
+  if(logLadderSet(id,n))go("set-saved");
+  else tell("That set could not be saved. Your number is still here — try again.");
+ });
+}
+
 /* ---- GUIDED SESSION (paced rhythm) ---- */
 /* id is what makes this a session rather than a screen: leaving the route can
    stop the clock, returning can resume it, and finishing can be recorded. */
