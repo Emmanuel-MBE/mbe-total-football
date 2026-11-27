@@ -325,6 +325,9 @@ details>.dbody{font-size:var(--t2);color:var(--mut);line-height:1.6;padding-bott
 .tg-cue{background:var(--lime);color:#2b3a16!important;border-radius:11px;padding:12px 14px;
  margin-top:13px;font-size:14.5px;font-weight:600}
 .tg-dia{padding:12px}
+.tg-scene{border-radius:14px;overflow:hidden;background:#0d1020;margin-top:4px}
+.tg-scene.hero{margin-top:15px}
+.tg-scene svg{display:block;width:100%;height:auto}
 .tg-diagram{width:100%;height:auto;display:block;border-radius:14px}
 .tg-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .tg-timer span{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -5140,7 +5143,7 @@ function bindStart(step){
    are declared here only so the raw template runs. v7.3 and v7.4 both shipped
    reading "7.2" on every screen, because the build stamped BUILTON and left
    APPVER alone — so there was no way to tell a new build from an old one. */
-var BUILTON="28 Nov 00:50";var APPVER="7.9";
+var BUILTON="28 Nov 00:55";var APPVER="7.9";
 var CHANGELOG=[
  {v:"7.9",d:"28 Nov 2026",head:"The ladder — a session that climbs instead of a list that sits there",
   New:[
@@ -10124,6 +10127,231 @@ var LADDER = {
  }
 };
 
+/* ---- LADDER DEMOS -------------------------------------------------------
+   Every rung drill gets a real animated demonstration on the same SCENE
+   engine as the drill bank, not a static picture of where the cones go. The
+   figure travels, reaches and turns; the ball moves on its own track; the
+   caption changes with the beat. A still diagram can show you a setup. It
+   cannot show you WHEN the hips open, which is the only thing most of these
+   drills are actually about.
+
+   Convention, inherited from the existing 49: y around 112 is the player, a
+   ball at the feet sits near y=142, and a ball up at y=40-60 is one that is
+   still travelling toward you. Green marks the thing to copy, red the thing
+   that punishes you.
+   ----------------------------------------------------------------------- */
+var LADDER_SCENES={
+
+/* ------------------------------------------------------------------ L1 */
+"l1-backfoot":[
+ {k:"BACK-FOOT EXIT · 01/03",cap:"OFF THE WALL.",cap2:"SQUARE IS WRONG.",c2:"#e5484d",
+  you:[176,116],ball:[176,46],glow:[176,46,"#e5e7eb"],
+  arrow:{d:"M176,58 L176,104",c:"#9aa4b8",dash:true,label:"REBOUND",lx:176,ly:182}},
+ {k:"BACK-FOOT EXIT · 02/03",cap:"HIPS OPEN FIRST.",cap2:"BEFORE IT ARRIVES.",c2:"#2ecc71",
+  you:[176,114],lean:-13,ball:[176,120],glow:[176,122,"#2ecc71"],
+  arrow:{d:"M196,126 Q214,118 232,120",c:"#2ecc71",label:"FAR FOOT",lx:226,ly:180}},
+ {k:"BACK-FOOT EXIT · 03/03",cap:"ONE STRIDE AWAY.",cap2:"NO SECOND TOUCH.",c2:"#2ecc71",
+  you:[196,112],lean:-7,ball:[246,138],
+  arrow:{d:"M206,134 L242,138",c:"#2ecc71",label:"PAST THE MARKER",lx:218,ly:180}}],
+
+"l1-twogate":[
+ {k:"TWO-GATE KILL · 01/03",cap:"PICK THE GATE.",cap2:"NOW — NOT LATER.",c2:"#2ecc71",
+  you:[176,116],ball:[176,48],
+  arrow:{d:"M176,60 L176,102",c:"#9aa4b8",dash:true,label:"STILL TRAVELLING",lx:176,ly:182}},
+ {k:"TWO-GATE KILL · 02/03",cap:"COMMITTED EARLY.",cap2:"BODY ALREADY SET.",c2:"#2ecc71",
+  you:[174,114],lean:11,ball:[176,124],glow:[176,126,"#2ecc71"]},
+ {k:"TWO-GATE KILL · 03/03",cap:"THROUGH THE GATE.",cap2:"CHANGING YOUR MIND IS WHAT GOES HEAVY.",c2:"#e5484d",
+  you:[150,112],lean:6,ball:[108,138],
+  arrow:{d:"M164,134 L112,138",c:"#2ecc71",label:"ONE TOUCH",lx:128,ly:180}}],
+
+"l1-cushion":[
+ {k:"THIGH AND CHEST · 01/03",cap:"DROPPING ON YOU.",cap2:"HEAD HEIGHT.",
+  you:[176,116],ball:[176,36],
+  arrow:{d:"M176,48 L176,86",c:"#9aa4b8",dash:true,label:"FALLING",lx:176,ly:182}},
+ {k:"THIGH AND CHEST · 02/03",cap:"WITHDRAW THE SURFACE.",cap2:"MEET IT AND IT BOUNCES OFF.",c2:"#e5484d",
+  you:[176,114],lean:-9,ball:[176,96],glow:[176,96,"#2ecc71"]},
+ {k:"THIGH AND CHEST · 03/03",cap:"SET IT DOWN.",cap2:"A STRIDE IN FRONT.",c2:"#2ecc71",
+  you:[176,112],ball:[216,140],
+  arrow:{d:"M184,130 L212,140",c:"#2ecc71",label:"ONE GROUND TOUCH",lx:206,ly:180}}],
+
+"l1-sole":[
+ {k:"SOLE AND ROLL · 01/03",cap:"ROLL IT ACROSS.",cap2:"THEN CHASE IT.",
+  you:[146,112],ball:[216,142],
+  arrow:{d:"M158,140 L212,142",c:"#9aa4b8",dash:true,label:"ACROSS THE BODY",lx:186,ly:180}},
+ {k:"SOLE AND ROLL · 02/03",cap:"SOLE KILLS IT.",cap2:"NOT UNDER YOUR BODY.",c2:"#e5484d",
+  you:[204,112],lean:5,ball:[222,140],glow:[222,142,"#2ecc71"]},
+ {k:"SOLE AND ROLL · 03/03",cap:"SAME FOOT SENDS IT.",cap2:"KILL AND EXIT ARE ONE ACTION.",c2:"#2ecc71",
+  you:[200,112],lean:-6,ball:[140,140],
+  arrow:{d:"M212,140 L146,140",c:"#2ecc71",label:"STRAIGHT BACK OUT",lx:172,ly:180}}],
+
+/* ------------------------------------------------------------------ L2 */
+"l2-arrive":[
+ {k:"ARRIVE AND EXIT · 01/03",cap:"ALREADY MOVING.",cap2:"PLAY IT AS YOU GO.",
+  you:[176,166],ball:[176,54],
+  arrow:{d:"M176,150 L176,74",c:"#9aa4b8",dash:true,label:"YOU ARE RUNNING ONTO IT",lx:176,ly:190}},
+ {k:"ARRIVE AND EXIT · 02/03",cap:"TAKE IT TRAVELLING.",cap2:"DO NOT SLOW DOWN.",c2:"#2ecc71",
+  you:[176,112],lean:-8,ball:[182,126],glow:[182,128,"#2ecc71"]},
+ {k:"ARRIVE AND EXIT · 03/03",cap:"STOPPING TO CONTROL IT",cap2:"IS THE HABIT THIS REMOVES.",c2:"#e5484d",
+  you:[216,104],lean:-6,ball:[254,132],
+  arrow:{d:"M226,126 L250,132",c:"#2ecc71",label:"FEET NEVER STOP",lx:232,ly:180}}],
+
+"l2-sideon":[
+ {k:"SIDE-ON RUNNER · 01/03",cap:"RUNNING THE LINE.",cap2:"PLAY IT AHEAD OF YOU.",
+  you:[120,120],ball:[120,52],
+  arrow:{d:"M128,108 L196,60",c:"#9aa4b8",dash:true,label:"ANGLED INTO THE WALL",lx:170,ly:186}},
+ {k:"SIDE-ON RUNNER · 02/03",cap:"ACROSS THE BODY.",cap2:"NOT IN FRONT OF IT.",c2:"#2ecc71",
+  you:[176,116],lean:-11,ball:[200,124],glow:[200,126,"#2ecc71"],
+  arrow:{d:"M186,128 L204,126",c:"#2ecc71",label:"FAR FOOT",lx:204,ly:180}},
+ {k:"SIDE-ON RUNNER · 03/03",cap:"CARRY ON THROUGH.",cap2:"BEHIND YOU MEANS YOU WAITED.",c2:"#e5484d",
+  you:[228,110],ball:[262,136],
+  arrow:{d:"M238,132 L258,136",c:"#2ecc71",label:"NEXT GATE",lx:244,ly:180}}],
+
+"l2-feed":[
+ {k:"VARIED FEED · 01/03",cap:"FIRM, SOFT, BOUNCING.",cap2:"YOU DO NOT KNOW WHICH.",
+  you:[176,116],def:[62,104],ball:[82,86],
+  arrow:{d:"M94,94 L162,114",c:"#9aa4b8",dash:true,label:"PARTNER VARIES IT",lx:120,ly:186}},
+ {k:"VARIED FEED · 02/03",cap:"ADJUST IN THE LAST METRE.",cap2:"NOT THE FIRST FIVE.",c2:"#2ecc71",
+  you:[168,114],lean:-8,def:[62,104],ball:[150,126],glow:[150,128,"#2ecc71"]},
+ {k:"VARIED FEED · 03/03",cap:"SOFT ONES CATCH YOU",cap2:"WHEN YOU WAIT INSTEAD OF GO.",c2:"#e5484d",
+  you:[186,112],def:[62,104],ball:[236,138],
+  arrow:{d:"M196,134 L232,138",c:"#2ecc71",label:"ONE TOUCH OUT",lx:208,ly:180}}],
+
+"l2-shuttle":[
+ {k:"MARKER SHUTTLE · 01/03",cap:"DRIVE IT LONG.",cap2:"THEN SPRINT.",
+  you:[96,118],ball:[224,142],
+  arrow:{d:"M110,140 L218,142",c:"#9aa4b8",dash:true,label:"FIRM DRIVE",lx:166,ly:184}},
+ {k:"MARKER SHUTTLE · 02/03",cap:"GET THERE EARLY.",cap2:"LATE AND THE BALL CHOOSES.",c2:"#e5484d",
+  you:[200,112],lean:7,ball:[228,138],glow:[228,140,"#2ecc71"]},
+ {k:"MARKER SHUTTLE · 03/03",cap:"CATCH IT AND TURN OUT.",cap2:"ON AN ANGLE.",c2:"#2ecc71",
+  you:[212,110],lean:-9,ball:[250,116],
+  arrow:{d:"M222,130 Q246,126 252,112",c:"#2ecc71",label:"ANGLED EXIT",lx:234,ly:180}}],
+
+/* ------------------------------------------------------------------ L3 */
+"l3-call":[
+ {k:"CALLED GATE · 01/03",cap:"BALL HAS GONE.",cap2:"NO CALL YET.",
+  you:[176,116],def:[62,104],ball:[112,82],
+  arrow:{d:"M122,92 L164,110",c:"#9aa4b8",dash:true,label:"STAY NEUTRAL",lx:140,ly:186}},
+ {k:"CALLED GATE · 02/03",cap:"“LEFT!”",cap2:"CALLED LATE, ON PURPOSE.",c2:"#e8b04b",
+  you:[176,114],lean:9,def:[62,104],ball:[158,124],glow:[158,126,"#e8b04b"],
+  arrow:{d:"M132,70 L132,100",c:"#e8b04b",dash:true,label:"LOOK FIRST",lx:120,ly:180}},
+ {k:"CALLED GATE · 03/03",cap:"GATE, THEN BALL.",cap2:"COMMITTED HIPS GET BEATEN.",c2:"#e5484d",
+  you:[150,112],lean:8,def:[62,104],ball:[106,136],
+  arrow:{d:"M162,132 L110,136",c:"#2ecc71",label:"THROUGH THE CALL",lx:128,ly:180}}],
+
+"l3-shoulder":[
+ {k:"SHOULDER CHECK · 01/03",cap:"CHECK BEFORE YOU PLAY IT.",cap2:"NOT AS IT COMES BACK.",c2:"#2ecc71",
+  you:[176,116],lean:14,ball:[176,142],glow:[176,144,"#e8b04b"],
+  arrow:{d:"M206,86 L186,106",c:"#e8b04b",dash:true,label:"WHICH MARKER CAN YOU SEE?",lx:176,ly:184}},
+ {k:"SHOULDER CHECK · 02/03",cap:"NOW PLAY IT.",cap2:"YOU ALREADY KNOW THE ANSWER.",c2:"#2ecc71",
+  you:[176,114],ball:[176,54],
+  arrow:{d:"M176,66 L176,100",c:"#9aa4b8",dash:true,label:"REBOUND COMING",lx:176,ly:182}},
+ {k:"SHOULDER CHECK · 03/03",cap:"OUT TO THAT SIDE.",cap2:"TURNING TO LOOK NOW IS TOO LATE.",c2:"#e5484d",
+  you:[200,112],lean:-7,ball:[248,134],
+  arrow:{d:"M210,132 L244,134",c:"#2ecc71",label:"THE SIDE YOU SAW",lx:222,ly:180}}],
+
+"l3-colour":[
+ {k:"LATE CUE · 01/03",cap:"BODY NEUTRAL.",cap2:"PRE-LEANING GETS YOU READ.",c2:"#e5484d",
+  you:[176,116],ball:[176,56],
+  arrow:{d:"M176,68 L176,102",c:"#9aa4b8",dash:true,label:"NO SIGNAL YET",lx:176,ly:182}},
+ {k:"LATE CUE · 02/03",cap:"BEEP.",cap2:"WEAK SIDE — GO.",c2:"#e8b04b",
+  you:[176,114],lean:-12,ball:[172,124],glow:[172,126,"#e8b04b"]},
+ {k:"LATE CUE · 03/03",cap:"SLOW ON THE SIGNAL REPS",cap2:"MEANS YOU WERE GUESSING.",c2:"#e5484d",
+  you:[208,112],lean:-8,ball:[252,136],
+  arrow:{d:"M218,132 L248,136",c:"#2ecc71",label:"WEAKER SIDE EXIT",lx:226,ly:180}}],
+
+"l3-twoball":[
+ {k:"TWO-BALL · 01/03",cap:"EYES SHUT. COUNT TWO.",cap2:"TWO BALLS, NEW SPOTS.",
+  you:[176,122],ball:[132,76],glow:[228,78,"#9aa4b8"]},
+ {k:"TWO-BALL · 02/03",cap:"OPEN — GO TO THE ONE YOU SEE.",cap2:"DECIDE WHILE MOVING.",c2:"#2ecc71",
+  you:[152,112],lean:10,ball:[132,92],glow:[132,94,"#2ecc71"],
+  arrow:{d:"M160,106 L136,92",c:"#2ecc71",label:"FIRST ONE YOU SAW",lx:146,ly:182}},
+ {k:"TWO-BALL · 03/03",cap:"EXIT THE FAR GATE.",cap2:"STANDING OVER IT IS TOO LATE.",c2:"#e5484d",
+  you:[138,110],lean:-10,ball:[236,136],
+  arrow:{d:"M150,132 L232,136",c:"#2ecc71",label:"FURTHEST GATE",lx:190,ly:180}}],
+
+/* ------------------------------------------------------------------ L4 */
+"l4-press":[
+ {k:"LIVE PRESS · 01/03",cap:"HE IS ALREADY COMING.",cap2:"FEEL HIM BEFORE IT ARRIVES.",c2:"#e8b04b",
+  you:[176,116],def:[250,100],ball:[176,54],glow:[250,136,"#e5484d"],
+  arrow:{d:"M176,66 L176,102",c:"#9aa4b8",dash:true,label:"BALL AND PRESS TOGETHER",lx:176,ly:184}},
+ {k:"LIVE PRESS · 02/03",cap:"TOUCH AWAY FROM THAT SHOULDER.",cap2:"CONTROL FIRST, LOOK SECOND = ROBBED.",c2:"#e5484d",
+  you:[172,114],lean:12,def:[218,104],ball:[156,126],glow:[156,128,"#2ecc71"]},
+ {k:"LIVE PRESS · 03/03",cap:"OUT OF THE PRESS.",cap2:"STILL INSIDE ONE STRIDE.",c2:"#2ecc71",
+  you:[136,112],lean:8,def:[204,106],ball:[96,136],
+  arrow:{d:"M148,132 L100,136",c:"#2ecc71",label:"AWAY FROM HIM",lx:116,ly:180}}],
+
+"l4-shrink":[
+ {k:"SHRINKING BOX · 01/03",cap:"FOUR METRES.",cap2:"COMFORTABLE.",
+  you:[176,116],ball:[176,56],
+  arrow:{d:"M110,96 L242,96",c:"#9aa4b8",dash:true,label:"THE BOX",lx:176,ly:184}},
+ {k:"SHRINKING BOX · 02/03",cap:"SHORTEN THE CONTACT.",cap2:"SAME SURFACE, LESS FOLLOW-THROUGH.",c2:"#2ecc71",
+  you:[176,114],lean:-6,ball:[192,126],glow:[192,128,"#2ecc71"],
+  arrow:{d:"M140,98 L212,98",c:"#e8b04b",dash:true,label:"SMALLER NOW",lx:176,ly:180}},
+ {k:"SHRINKING BOX · 03/03",cap:"MISSES ONLY WHEN SMALL",cap2:"MEANS ONE WEIGHT, NOT A RANGE.",c2:"#e5484d",
+  you:[178,112],ball:[206,138],
+  arrow:{d:"M186,134 L202,138",c:"#2ecc71",label:"STAYS INSIDE",lx:198,ly:180}}],
+
+"l4-twosec":[
+ {k:"TWO SECONDS · 01/03",cap:"CLOCK STARTS ON CONTACT.",cap2:"NOT WHEN YOU ARE READY.",c2:"#e8b04b",
+  you:[176,116],ball:[176,58],
+  arrow:{d:"M176,70 L176,104",c:"#9aa4b8",dash:true,label:"2.0",lx:176,ly:182}},
+ {k:"TWO SECONDS · 02/03",cap:"TOUCH AND GO ARE ONE.",cap2:"NOT TWO ACTIONS.",c2:"#2ecc71",
+  you:[178,114],lean:-10,ball:[196,126],glow:[196,128,"#2ecc71"],
+  arrow:{d:"M176,70 L176,88",c:"#e8b04b",dash:true,label:"1.1",lx:176,ly:180}},
+ {k:"TWO SECONDS · 03/03",cap:"THROUGH AND STOPPED.",cap2:"CLEAN BUT SLOW IS STILL A MISS.",c2:"#e5484d",
+  you:[222,110],ball:[258,134],
+  arrow:{d:"M232,130 L254,134",c:"#2ecc71",label:"0.4 LEFT",lx:238,ly:180}}],
+
+"l4-blind":[
+ {k:"BLIND SIDE · 01/03",cap:"HE IS BEHIND YOU.",cap2:"NO WARNING COMING.",
+  you:[176,116],def:[218,166],ball:[212,160],glow:[212,162,"#e5484d"]},
+ {k:"BLIND SIDE · 02/03",cap:"FEET FIRST, NOT HEAD.",cap2:"TURNING TO LOOK COSTS THE YARD.",c2:"#e5484d",
+  you:[192,112],lean:-11,def:[218,166],ball:[236,118],
+  arrow:{d:"M216,150 L240,120",c:"#9aa4b8",dash:true,label:"PLAYED PAST YOU",lx:230,ly:184}},
+ {k:"BLIND SIDE · 03/03",cap:"GOT THERE.",cap2:"ONE TOUCH THROUGH.",c2:"#2ecc71",
+  you:[234,108],lean:-7,ball:[270,134],
+  arrow:{d:"M244,130 L266,134",c:"#2ecc71",label:"GATE",lx:250,ly:180}}],
+
+/* ------------------------------------------------------------------ L5 */
+"l5-receive-turn-play":[
+ {k:"RECEIVE, TURN, PLAY · 01/03",cap:"BACK TO IT.",cap2:"HALF TURN, NOT SQUARE.",c2:"#2ecc71",
+  you:[176,116],lean:15,ball:[176,52],
+  arrow:{d:"M176,64 L176,100",c:"#9aa4b8",dash:true,label:"PLAYED IN",lx:176,ly:184}},
+ {k:"RECEIVE, TURN, PLAY · 02/03",cap:"FIRST TOUCH DECIDES",cap2:"WHICH GATE IS STILL ON.",c2:"#e8b04b",
+  you:[182,112],lean:-12,ball:[206,128],glow:[206,130,"#2ecc71"]},
+ {k:"RECEIVE, TURN, PLAY · 03/03",cap:"ONLY ONE GATE REACHABLE",cap2:"MEANS YOU CLOSED YOUR OWN OPTIONS.",c2:"#e5484d",
+  you:[196,110],ball:[282,86],
+  arrow:{d:"M208,126 L278,90",c:"#2ecc71",label:"PASS ARRIVES",lx:244,ly:180}}],
+
+"l5-press-escape":[
+ {k:"PRESS, ESCAPE, FINISH · 01/03",cap:"UNDER IT ALREADY.",cap2:"TARGET IS AHEAD.",
+  you:[146,120],def:[108,104],ball:[150,58],glow:[108,140,"#e5484d"]},
+ {k:"PRESS, ESCAPE, FINISH · 02/03",cap:"ESCAPE TOWARD THE TARGET.",cap2:"NOT JUST AWAY FROM HIM.",c2:"#2ecc71",
+  you:[188,112],lean:-11,def:[132,106],ball:[212,128],glow:[212,130,"#2ecc71"]},
+ {k:"PRESS, ESCAPE, FINISH · 03/03",cap:"FINISH IT.",cap2:"CLEAN ESCAPE, POOR FINISH = MISS.",c2:"#e5484d",
+  you:[216,110],def:[150,108],ball:[290,70],
+  arrow:{d:"M226,126 L286,76",c:"#2ecc71",label:"TARGET",lx:258,ly:180}}],
+
+"l5-threeaction":[
+ {k:"THREE-ACTION CHAIN · 01/03",cap:"DRIVE IN AND CHASE.",cap2:"DECIDE ACTION THREE NOW.",c2:"#e8b04b",
+  you:[96,122],ball:[186,96],
+  arrow:{d:"M110,140 L180,102",c:"#9aa4b8",dash:true,label:"INTO THE DIAMOND",lx:144,ly:186}},
+ {k:"THREE-ACTION CHAIN · 02/03",cap:"TOUCH OUT, CARRY ACROSS.",cap2:"ONE DECISION AT A TIME BREAKS IT.",c2:"#e5484d",
+  you:[172,112],lean:-9,ball:[204,126],glow:[204,128,"#2ecc71"]},
+ {k:"THREE-ACTION CHAIN · 03/03",cap:"STRIKE THROUGH THE FAR GATE.",cap2:"ALL OF IT UNDER FIVE SECONDS.",c2:"#2ecc71",
+  you:[206,110],ball:[288,120],
+  arrow:{d:"M216,128 L284,122",c:"#2ecc71",label:"ACTION THREE",lx:250,ly:180}}],
+
+"l5-scored-game":[
+ {k:"SCORED GAME · 01/03",cap:"REAL OPPONENT.",cap2:"REAL CONSEQUENCE.",
+  you:[176,118],def:[232,100],ball:[176,54],glow:[232,138,"#e5484d"]},
+ {k:"SCORED GAME · 02/03",cap:"DID THE TOUCH KEEP A PASS ON?",cap2:"THAT IS THE ONLY QUESTION.",c2:"#e8b04b",
+  you:[170,114],lean:-10,def:[210,104],ball:[148,128],glow:[148,130,"#2ecc71"]},
+ {k:"SCORED GAME · 03/03",cap:"COUNT OPPORTUNITIES TOO.",cap2:"A GAP TO L4 IS THE WORK STILL LEFT.",c2:"#2ecc71",
+  you:[152,112],def:[198,106],ball:[86,110],
+  arrow:{d:"M164,128 L92,114",c:"#2ecc71",label:"PASS STAYED AVAILABLE",lx:126,ly:180}}]
+};
+
 /* ---- LADDER ENGINE -------------------------------------------------------
    State lives at S.lad and is the only thing that decides what you are shown.
 
@@ -10224,6 +10452,14 @@ function tgPill(t){return '<span class="tg-pill">'+esc(t)+'</span>';}
 /* A schematic of the setup, drawn from the kit. It is not an animation of the
    movement -- those are per-drill and come next -- but it answers the question
    that actually stops a session starting, which is where things go. */
+/* The animation is the demonstration. The schematic only stands in when a
+   drill has no scene authored yet, because a still picture cannot show WHEN
+   the hips open, which is what most of these drills are actually about. */
+function ladDemo(d){
+ var sp=LADDER_SCENES[d.id];
+ if(sp)return '<div class="tg-scene">'+scene(d.id,sp)+'</div>';
+ return ladDiagram(d);
+}
 function ladDiagram(d){
  var W=320,H=150,g='<rect x="0" y="0" width="320" height="150" rx="14" fill="#e7ebf5"/>';
  var wall=(d.kit==="wall"||d.kit==="wallm");
@@ -10298,6 +10534,7 @@ function viewTrain(){
   '<section class="tg-hero"><span class="tg-eyebrow lime">'+(st.draft?"Resume this set":"Today’s drill")+'</span>'+
   '<h2>'+esc(pick.name)+'</h2><p>'+esc(lev.gain)+'</p>'+
   '<div class="tg-pills">'+tgPill(LKIT[pick.kit])+tgPill(pick.min+" min")+tgPill(LADDER_ATTEMPTS+" attempts")+'</div>'+
+  '<div class="tg-scene hero">'+ladDemo(pick)+'</div>'+
   '<button class="tg-btn" data-go="set:'+pick.id+'">'+(st.draft?"Resume set":"Start set")+' →</button>'+
   (last?'<p class="tg-last">Last time: '+last.s+' of '+last.n+' · '+esc(touchDate(last.at))+'</p>':'')+
   '</section>'+
@@ -10336,7 +10573,7 @@ function viewSet(id){
   '<section class="tg-head"><span class="tg-eyebrow">Level '+f.l+' · '+esc(f.lev.title)+'</span>'+
   '<h1>'+esc(d.name)+'</h1>'+
   '<div class="tg-pills">'+tgPill(LKIT[d.kit])+tgPill(d.min+" min")+tgPill(LADDER_ATTEMPTS+" attempts")+'</div></section>'+
-  '<section class="tg-panel tg-dia">'+ladDiagram(d)+'</section>'+
+  '<section class="tg-panel tg-dia">'+ladDemo(d)+'</section>'+
   '<section class="tg-panel"><h3>Set up</h3><p>'+esc(d.setup)+'</p></section>'+
   '<section class="tg-panel"><h3>Run it</h3><ol class="tg-steps">'+
    d.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol>'+
