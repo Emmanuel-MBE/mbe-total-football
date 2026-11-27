@@ -238,7 +238,72 @@ details>.dbody{font-size:var(--t2);color:var(--mut);line-height:1.6;padding-bott
   .card{border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
   .illo{display:none}
   @page{margin:1.4cm}
-}</style>
+}
+/* Practice surfaces: the app palette with larger, higher-contrast controls.
+   The audit measured the old tab targets at ~30px and dim labels at ~3.4:1
+   against the dark header; WCAG 2.2 asks for 44px and 4.5:1. */
+:root{--dim:#8395b4;--pilot-line:#374769}
+:root[data-theme="pitch"]{--dim:#8baf9a;--pilot-line:#385b48}
+:root[data-theme="clay"]{--dim:#b6a495;--pilot-line:#675347}
+:root[data-theme="graphite"]{--dim:#9c9bab;--pilot-line:#565569}
+:root[data-theme="light"]{--dim:#4e5c70;--pilot-line:#c7d1de}
+.pilot{display:grid;gap:16px}
+.pilot-hero,.pilot-panel{border:1px solid var(--pilot-line);border-radius:16px;padding:clamp(17px,4.4vw,26px);min-width:0}
+.pilot-hero{background:linear-gradient(160deg,var(--s2),var(--s1) 78%)}
+.pilot-panel{background:var(--s1)}
+.pilot-heading{padding:2px 0}
+.pilot h1{font-size:clamp(27px,6vw,39px);line-height:1.12;margin:3px 0 0;letter-spacing:-.025em}
+.pilot h2{font-size:20px;line-height:1.22}
+.pilot p{font-size:15.5px;color:var(--mut);margin:10px 0 0;line-height:1.53}
+.pilot p strong{color:var(--tx)}
+.pilot p.pilot-task{font-size:17px;color:var(--tx);font-weight:650}
+.pilot-label{display:block;font-size:12px;font-weight:700;letter-spacing:.075em;color:var(--gold);margin-bottom:6px}
+:root[data-theme="light"] .pilot-label{color:#664410}
+.pilot .pilot-primary{background:#f5c568;color:#19150e;min-height:52px;width:100%;margin-top:16px;text-transform:none;letter-spacing:0;font-size:16px}
+.pilot .btn.ghost{font-size:15px;text-transform:none;letter-spacing:0;margin-top:12px;text-align:center}
+.pilot .pilot-link{display:block;min-height:44px;padding:9px 0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.pilot .pilot-links{display:flex;gap:10px;flex-wrap:wrap}
+.pilot .pilot-result{display:flex;align-items:baseline;gap:.35em;color:var(--tx);margin-top:8px;line-height:1.08}
+.pilot .pilot-result strong{font-size:42px;letter-spacing:-.04em}
+.pilot .pilot-options{display:grid;gap:8px;margin-top:14px}
+.pilot .pilot-option{display:grid;gap:3px;text-align:left;background:var(--s3);border:1px solid var(--pilot-line);border-radius:10px;padding:12px 14px;min-height:58px;color:var(--tx);line-height:1.35}
+.pilot .pilot-option span,.pilot-history span{font-size:14px;color:var(--mut)}
+.pilot .pilot-form{margin-top:12px}
+.pilot .pilot-form label{display:block;margin-bottom:6px;font-weight:650}
+.pilot .pilot-form input{max-width:170px;min-height:49px}
+.pilot .pilot-error{color:var(--bad);min-height:0;font-weight:650}
+.pilot .pilot-error:empty{display:none}
+.pilot [aria-invalid="true"]{border-color:var(--bad)}
+.pilot details summary{min-height:44px;font-size:15px;padding:10px 0;cursor:pointer}
+.pilot details summary:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+.pilot .pilot-demo{padding:0 0 4px}
+.pilot-history{list-style:none;margin-top:6px}
+.pilot-history li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pilot-history li:last-child{border-bottom:0;padding-bottom:0}
+.pilot-history span{display:block}
+.tabs .tab{min-height:44px;color:var(--mut);white-space:nowrap}
+.tabs .tab.on{color:#17120a}
+:root[data-theme="light"] .tabs .tab.on{color:#fff}
+.hbar .icobtn{width:44px;height:44px}
+.hbar .themebtn,.theme-setting{min-height:44px}
+.guide-controls{margin:12px 0;padding:9px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.guide-controls .btn{min-height:44px;text-transform:none;letter-spacing:0}
+.guide-controls button:disabled{opacity:.46;cursor:default}
+.plan-check{flex:none;width:44px;height:44px;border:1px solid var(--pilot-line);border-radius:9px;color:var(--mut);font-size:19px}
+.plan-check[aria-pressed="true"]{border-color:var(--good);color:var(--good)}
+#page h1:focus{outline:none}
+/* On a phone the five destinations go to a fixed bottom bar. At 320px the old
+   inline strip pushed More off the end of the row, where it was unreachable. */
+@media(max-width:640px){
+ header{backdrop-filter:none;background:var(--s0)}
+ :root[data-theme="light"] header{background:var(--s0)}
+ header .tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--s1);border-top:1px solid var(--pilot-line);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));overflow:visible;z-index:40}
+ header .tabs .tab{padding:3px 0;border-radius:8px;min-height:48px;font-size:clamp(11px,3vw,13px);text-transform:none;letter-spacing:0}
+ header .hbar{padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:6px}
+ main{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .guide-controls .timer{font-size:28px!important}
+}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -1476,7 +1541,7 @@ var ARCH=[
    here; a private build injects real values at build time from a file that is
    never committed. Constraint C10: body metrics are never committed, and
    comments ship too, so nothing about a specific person goes in one. */
-var DEFAULT={weight:null,height:null,waist:null,age:null,goalWeight:null,sprint:1.9,fatigue:5,archetype:null,build:null,done:{},flowDone:{},logs:[],phil:null,swaps:{},weightLog:[],bench:[],matches:[],runs:[],scouts:[],cueLevel:1,daily:{},scenLog:[],theme:"slate",override:false,sessionDur:45,exams:{},reps:[],kit:["wall","cones","rope"],onboarded:false,name:null,why:null,role:null,level:null,years:null,days:4,curricStart:null,curricLog:{},sr:{},onb:null,dlog:[],nig:[]};
+var DEFAULT={weight:null,height:null,waist:null,age:null,goalWeight:null,sprint:1.9,fatigue:5,archetype:null,build:null,done:{},flowDone:{},logs:[],phil:null,swaps:{},weightLog:[],bench:[],matches:[],runs:[],scouts:[],cueLevel:1,daily:{},scenLog:[],theme:"slate",override:false,sessionDur:45,exams:{},reps:[],kit:["wall","cones","rope"],onboarded:false,name:null,why:null,role:null,level:null,years:null,days:4,curricStart:null,curricLog:{},sr:{},onb:null,dlog:[],nig:[],firstTouch:null,guidedLog:[],quickPick:null,quickDone:false,quickScore:null};
 
 /* ---- Power-to-weight: the gate every explosive quality sits behind ---- */
 function whtr(){if(!S.waist||!S.height)return null;return S.waist/S.height;}
@@ -1523,88 +1588,210 @@ function deltaBadge(vals,invert){
  return '<span class="kd '+(good?"up":"down")+'">'+(d>0?"+":"")+(Math.round(d*10)/10)+'</span>';
 }
 /* RULE 1+2+7 — key metrics first, grouped, one obvious action. */
+/* ====================== FIRST TOUCH — a measured practice =================
+   Everything else in the app records what you did (reps) and what you thought
+   of it (a 1-5 rating). Neither is a measurement, so nothing could be compared
+   honestly. This is one skill with one protocol: a fixed setup, 20 attempts, a
+   stated success rule, and a count. Same setup next time or the comparison is
+   meaningless, which is why the setup is stored on the result.
+   ========================================================================= */
+var TOUCH_SETUPS={
+ wall:{name:"Wall or rebounder",kit:"Ball, wall, two markers",
+  setup:"Stand two metres from the wall. Mark a one-metre gate to your side. Pass to the wall, receive the return and guide your first touch through the gate."},
+ partner:{name:"Partner",kit:"Ball, partner, two markers",
+  setup:"Mark a one-metre gate to your side. Ask a partner two metres away for a steady ground pass. Guide your first touch through the gate."},
+ solo:{name:"Ball and two markers",kit:"Ball, two markers, a flat surface",
+  setup:"Mark a one-metre gate to your side. Roll the ball gently across your body, then guide it through the gate with one touch."}
+};
+var TOUCH_ATTEMPTS=20;
+function touchHas(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+/* Reads rather than trusts. A hand-edited backup or an older build can put
+   anything in here, and a junk result silently poisons every comparison. */
+function touchState(){
+ var state=S.firstTouch;
+ if(!state||typeof state!=="object")return {draft:null,results:[]};
+ var draft=state.draft;
+ if(!draft||!touchHas(TOUCH_SETUPS,draft.method))draft=null;
+ var results=Array.isArray(state.results)?state.results.filter(function(r){
+  return r&&touchHas(TOUCH_SETUPS,r.method)&&typeof r.clean==="number"&&r.clean===Math.round(r.clean)&&
+   r.clean>=0&&r.clean<=TOUCH_ATTEMPTS&&isFinite(r.at)&&r.at>0&&r.at<=864e13;
+ }):[];
+ return {draft:draft,results:results};
+}
+function saveTouch(state){
+ var previous=S.firstTouch,previousPick=S.quickPick,previousQuickDone=S.quickDone;
+ S.firstTouch=state;S.quickPick="touch";S.quickDone=true;
+ if(save())return true;
+ S.firstTouch=previous;S.quickPick=previousPick;S.quickDone=previousQuickDone;
+ return false;
+}
+function touchDate(at){
+ return new Date(at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+}
+/* Compares against the FIRST result for that setup, not the previous one, so a
+   single bad day does not reset what you are measuring against. */
+function compareTouch(results,last){
+ var same=results.filter(function(r){return r.method===last.method;});
+ if(same.length===1)return "Baseline saved. Repeat this setup to compare.";
+ var baseline=same[0],diff=last.clean-baseline.clean;
+ var change=diff===0?"Level with your baseline":diff>0?diff+" more clean touches than your baseline":Math.abs(diff)+" fewer clean touches than your baseline";
+ return change+" ("+baseline.clean+" of "+TOUCH_ATTEMPTS+" on "+touchDate(baseline.at)+").";
+}
+function touchResultCard(results,last){
+ if(!last)return '<section class="pilot-panel"><h2>First touch results</h2>'+
+  '<p>Your first set of '+TOUCH_ATTEMPTS+' attempts gives you a baseline for the same setup.</p>'+
+  '<button class="btn ghost" data-go="practice">Do a first-touch set</button></section>';
+ return '<section class="pilot-panel"><h2>Latest first-touch result</h2>'+
+  '<p class="pilot-result"><strong>'+last.clean+'</strong><span> of '+TOUCH_ATTEMPTS+' clean touches</span></p>'+
+  '<p>'+esc(TOUCH_SETUPS[last.method].name)+' · '+esc(touchDate(last.at))+'</p>'+
+  '<p>'+esc(compareTouch(results,last))+'</p></section>';
+}
+/* ---- TODAY ----
+   The old Today opened with a generic Train now button and then four tiles,
+   a curriculum card, a review-due card, four sparklines and the five. The goal
+   the player picked on the opening screen appeared nowhere, because the focus
+   was recomputed from capability progress instead. One goal, one action, one
+   result. The metrics moved to Progress; they did not disappear. */
 function viewDash(){
- var d=el('<div></div>');
- var ctl=controller(),mt=matchTrend(),ov=overallRating(),gs=SESSIONS[0];
- var adh=adherence7(),lim=limiter();
- // The action comes FIRST. Before this, a new user opened to four tiles
- // reading "--" and had to scroll past their own lack of data to find
- // anything they could press.
- var cn=curricWeekNo(),ccw=cn?curricWeek(cn):null;
- // TRAIN NOW opens the session, not a list. A list is a decision, and a
- // decision at the start of a session is where sessions die.
- var tp=todayPlan();
- d.appendChild(el('<button class="cta" data-go="today">Train now &middot; '+tp.total+' min &middot; '+esc(tp.shape.n)+'</button>'));
- d.appendChild(el('<div class="row sp" style="gap:9px">'+
-   '<button class="btn ghost" style="flex:1" data-go="skills">Pick a drill</button>'+
-   '<button class="btn ghost" style="flex:1" data-go="plan">My plan</button></div>'));
- // Build stamp. If this does not match the file you just opened, you are
- // looking at a cached copy — which is otherwise invisible and has cost
- // real testing time.
- d.appendChild(el('<div class="row between sp" style="font-size:10px;color:var(--mut)">'+
-   '<span>build <b style="color:var(--amber)">v'+APPVER+'</b> · '+BUILTON+'</span>'+
-   '<button class="tap" id="hardReload" style="font-size:10px;color:var(--mut);text-decoration:underline">not the latest? reload</button></div>'));
- // Numbers come after, and only the ones that have a value. A tile reading
- // "--" tells you nothing and pushes the thing you came to press off screen.
- var tiles=[
-  {l:"Overall",v:ov,s:null},
-  {l:"Fatigue onset",v:mt?mt.to+"'":null,s:seriesFor("onset"),inv:false},
-  {l:"Weight",v:S.weight||null,s:seriesFor("weight"),inv:true},
-  {l:"Adherence",v:adh?adh+"%":null,s:seriesFor("adherence"),inv:false}
- ].filter(function(t){return t.v!=null&&t.v!=="";});
- if(tiles.length){
-  var row=el('<div class="kpirow sp"></div>');
-  tiles.forEach(function(t){
-   row.appendChild(el('<div class="kpitile"><div class="kl">'+esc(t.l)+'</div>'+
-    '<div class="kv">'+t.v+'</div>'+
-    (t.s&&t.s.length?deltaBadge(t.s,t.inv):'')+'</div>'));});
-  d.appendChild(row);
- } else {
-  d.appendChild(el('<div class="card2box sp"><div class="muted" style="font-size:var(--t2);line-height:1.5">No numbers yet. They appear here as you log sets \u2014 nothing is estimated for you.</div></div>'));
- }
- // RULE 2 — grouped: this week's theme, one line, tappable
- if(ccw)d.appendChild(el('<button class="card tap row between" style="width:100%;text-align:left;border-color:'+ccw.m.c+'44" data-go="curric">'+
-  '<span><span class="kl" style="color:var(--mut);font-size:12.5px">Module '+ccw.m.tier+' &middot; '+esc(ccw.m.n)+' &middot; week '+cn+' of 24</span>'+
-  '<b style="display:block;font-size:var(--t3);color:'+ccw.m.c+'">'+esc(ccw.wk.t)+'</b></span><span class="dim">›</span></button>'));
- // Review schedule — only shown when it has something to say
- var srs=srState();
- if(srs.n)d.appendChild(el('<button class="card tap row between" style="width:100%;text-align:left;border-color:var(--violet)55;margin-top:9px" data-go="review">'+
-  '<span><span class="kl" style="color:var(--mut);font-size:12.5px">Due for review &middot; skills decaying</span>'+
-  '<b style="display:block;font-size:var(--t3);color:var(--violet)">'+srs.n+' '+(srs.n===1?"skill":"skills")+
-  (srs.due.length&&srs.due[0].over>0?" &middot; worst "+srs.due[0].over+" days overdue":"")+'</b></span><span class="dim">›</span></button>'));
- // One-time nudge after a version bump, so a tester knows what to look at.
- if(S.seenVer!==APPVER)d.appendChild(el('<button class="card tap row between" style="width:100%;text-align:left;border-color:var(--amber)66;margin-top:9px" data-go="whatsnew">'+
-  '<span><span class="kl" style="color:var(--mut);font-size:12.5px">Updated to v'+APPVER+'</span>'+
-  '<b style="display:block;color:var(--amber)">'+esc(CHANGELOG[0].head)+'</b></span><span class="dim">›</span></button>'));
- // RULE 2 — grouped: what the plan says, in its own section
- d.appendChild(el('<div class="sec-l">What the plan says</div>'));
- d.appendChild(el('<div class="card" style="border-color:'+ctl.c+'55">'+
-  '<div class="row between"><b style="font-family:var(--dsp);font-size:17px;color:'+ctl.c+'">'+esc(ctl.head)+'</b>'+
-  '<span class="tag" style="background:'+ctl.c+'22;color:'+ctl.c+'">'+esc(ctl.s)+'</span></div>'+
-  '<div class="note sp">'+esc(ctl.act)+'</div></div>'));
- if(lim)d.appendChild(el('<button class="card tap row between" style="width:100%;text-align:left" data-go="bench">'+
-  '<span><span class="kl" style="color:var(--mut);font-size:12.5px">Limiter — development volume goes here</span>'+
-  '<b style="display:block;font-family:var(--dsp);font-size:19px;color:var(--amber)">'+domName(lim.k)+' · '+lim.v+'</b></span>'+
-  '<span class="dim">›</span></button>'));
- // RULE 5 — trends over time, one chart type
- d.appendChild(el('<div class="sec-l">Trends</div>'));
- [["Fatigue onset","onset","var(--good)",false],["Weight","weight","var(--amber)",true],
-  ["Drill quality","quality","var(--data)",false],["The five, last 7 days","adherence","var(--violet)",false]].forEach(function(s){
-  var vals=seriesFor(s[1]);
-  d.appendChild(el('<div class="trendcard"><div class="row between"><span class="kl" style="font-size:12.5px;color:var(--mut)">'+esc(s[0])+'</span>'+
-   deltaBadge(vals,s[3])+'</div>'+spark(vals,s[2],false)+'</div>'));});
- // RULE 2 — the five, grouped and actionable
+ var state=touchState(),last=state.results[state.results.length-1],pick=quickById(S.quickPick);
+ var isTouch=pick&&pick.id==="touch",otherDrill=pick&&!isTouch?drillById(pick.drill):null;
+ var title=isTouch?"Improve your first touch":otherDrill?domName(pick.dom):"Choose a skill to work on";
+ var task=isTouch?(state.draft?"Finish your current set":last?"Repeat the test and compare your result":"Set a baseline with 20 attempts"):
+  otherDrill?otherDrill.name:"Start with a situation you recognise from a match.";
+ var dest=isTouch?"practice":otherDrill?drillGo(otherDrill):"start:0";
+ var action=isTouch?(state.draft?"Resume first-touch set":last?"Repeat first-touch set":"Start first-touch set"):
+  otherDrill?"Open your practice drill":"Choose my focus";
+ var summary=isTouch?(state.draft?"Your setup is saved. Enter your result when you finish.":
+  "Choose a setup you can repeat. You’ll track how often your first touch reaches the target."):
+  otherDrill?"Use the drill instructions and record what you observed.":"Training starts with one goal you can act on today.";
+ var d=el('<div class="pilot">'+
+  '<section class="pilot-hero"><span class="pilot-label">Today’s focus</span><h1>'+esc(title)+'</h1>'+
+  '<p class="pilot-task">'+esc(task)+'</p><p>'+esc(summary)+'</p>'+
+  '<button class="btn pilot-primary" data-go="'+dest+'">'+esc(action)+'</button>'+
+  (pick?'<button class="pilot-link" data-go="start:0">Change focus</button>':'')+'</section>'+
+  (isTouch||(!pick&&last)?touchResultCard(state.results,last):'')+
+  '<section class="pilot-panel"><h2>Other ways to train</h2>'+
+  '<div class="pilot-links"><button class="btn ghost" data-go="skills">Find a drill</button>'+
+  '<button class="btn ghost" data-go="today">View full session plan</button></div></section>');
+ // Today's five. One tap each, no form. Kept on Today because it is the only
+ // place they live, and they are training actions rather than metrics.
  var today=new Date().toDateString(),dd=(S.daily||{})[today]||{};
  var FIVE=[["aerobic","Easy aerobic"],["decide","Say it out loud"],["rope","Rope"],["twotouch","Two touches"],["onset","Log fatigue onset"]];
- d.appendChild(el('<div class="sec-l">Today&rsquo;s five</div>'));
- var fl=el('<div class="list"></div>');
+ var fsec=el('<section class="pilot-panel"><h2>Today’s five</h2></section>');
+ var fl=el('<div class="list sp"></div>');
  FIVE.forEach(function(x){
   var on=!!dd[x[0]];
-  var b=el('<button class="card tap row" style="gap:11px;text-align:left;width:100%;'+(on?'border-color:var(--good)':'')+'">'+
-   '<span style="width:22px;height:22px;flex:none;border-radius:6px;border:1.5px solid '+(on?'var(--good)':'var(--line2)')+';background:'+(on?'var(--good)':'transparent')+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">'+(on?'\u2713':'')+'</span>'+
+  var b=el('<button class="card tap row" style="gap:11px;text-align:left;width:100%;min-height:44px;'+(on?'border-color:var(--good)':'')+'" aria-pressed="'+(on?"true":"false")+'">'+
+   '<span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:6px;border:1.5px solid '+(on?'var(--good)':'var(--line2)')+';background:'+(on?'var(--good)':'transparent')+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">'+(on?'✓':'')+'</span>'+
    '<b style="flex:1;font-size:var(--t3)'+(on?';color:var(--good)':'')+'">'+esc(x[1])+'</b></button>');
   b.setAttribute("data-five",x[0]);fl.appendChild(b);});
- d.appendChild(fl);
+ fsec.appendChild(fl);
+ d.appendChild(fsec);
+ // Build stamp. If this does not match the file you just opened you are looking
+ // at a cached copy, which is otherwise invisible and has cost real test time.
+ d.appendChild(el('<div class="row between" style="font-size:10px;color:var(--mut);padding:2px 2px 0">'+
+  '<span>build <b style="color:var(--amber)">v'+APPVER+'</b> · '+BUILTON+'</span>'+
+  '<button class="tap" id="hardReload" style="font-size:10px;color:var(--mut);text-decoration:underline;min-height:44px">not the latest? reload</button></div>'));
+ return d;
+}
+function viewTouch(){
+ var state=touchState(),last=state.results[state.results.length-1],draft=state.draft;
+ if(!draft){
+  var choices=Object.keys(TOUCH_SETUPS).map(function(k){
+   var st=TOUCH_SETUPS[k];
+   return '<button class="pilot-option" data-touch-setup="'+k+'"><strong>'+esc(st.name)+'</strong>'+
+    '<span>'+esc(st.kit)+(last&&last.method===k?" · Last used":"")+'</span></button>';
+  }).join("");
+  return el('<div class="pilot"><section class="pilot-hero"><span class="pilot-label">First touch</span>'+
+   '<h1>Choose your setup</h1><p>Complete 20 attempts. Use the same setup next time to compare your results.</p></section>'+
+   '<section class="pilot-panel"><h2>What do you have today?</h2><div class="pilot-options">'+choices+'</div>'+
+   '<p id="touch-msg" role="alert" class="pilot-error"></p></section>'+
+   (last?touchResultCard(state.results,last):'')+'</div>');
+ }
+ var setup=TOUCH_SETUPS[draft.method];
+ var ref=drillById("directional-first-touch");
+ return el('<div class="pilot"><section class="pilot-hero"><span class="pilot-label">First touch · '+esc(setup.name)+'</span>'+
+  '<h1>Guide your first touch through the gate</h1>'+
+  '<p class="pilot-task">10 attempts to each side</p>'+
+  '<p>'+esc(setup.setup)+'</p>'+
+  '<p><strong>One cue</strong> · Open your body toward the gate before the ball arrives.</p>'+
+  '<p><strong>Count a clean touch</strong> when the ball rolls through the gate without a second touch and stays within playing distance.</p>'+
+  (ref?'<details><summary>See the directional first-touch drill</summary><div class="pilot-demo">'+
+  '<button class="btn ghost" data-go="'+drillGo(ref)+'">Open drill reference</button></div></details>':'')+'</section>'+
+  '<section class="pilot-panel" aria-labelledby="touch-result-label"><h2 id="touch-result-label">Record your result</h2>'+
+  '<form id="touch-form" class="pilot-form" novalidate><label for="touch-count">Clean touches out of '+TOUCH_ATTEMPTS+'</label>'+
+  '<input id="touch-count" type="number" min="0" max="'+TOUCH_ATTEMPTS+'" step="1" inputmode="numeric" aria-describedby="touch-msg">'+
+  '<p id="touch-msg" role="alert" class="pilot-error"></p>'+
+  '<button class="btn pilot-primary" type="submit">Save result</button></form>'+
+  '<button class="pilot-link" id="touch-change">Change setup</button></section></div>');
+}
+function viewTouchSaved(){
+ var all=touchState().results,last=all[all.length-1];
+ if(!last)return viewTouch();
+ return el('<div class="pilot"><section class="pilot-hero"><span class="pilot-label">First touch</span><h1>Result saved</h1>'+
+  '<p>Your next practice will use the same success rule. Keep the setup and the pass pace consistent when you repeat the test.</p>'+
+  '<button class="btn pilot-primary" data-go="home">Back to Today</button></section>'+
+  touchResultCard(all,last)+'<button class="btn ghost" data-go="track">See progress</button></div>');
+}
+function focusTouchHeading(){
+ var heading=$(".pilot h1");
+ if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+}
+function bindTouch(){
+ var msg=$("#touch-msg");
+ function tell(message){if(msg)msg.textContent=message;}
+ document.querySelectorAll("[data-touch-setup]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var state=touchState();
+   state.draft={method:b.getAttribute("data-touch-setup")};
+   if(saveTouch(state)){render();focusTouchHeading();}
+   else tell("Your browser could not save this setup. Check whether it allows local storage and try again.");
+  });
+ });
+ on("#touch-change","click",function(){
+  var state=touchState();
+  state.draft=null;
+  if(saveTouch(state)){render();focusTouchHeading();}
+  else tell("The setup could not be changed. Please try again.");
+ });
+ on("#touch-form","submit",function(ev){
+  ev.preventDefault();
+  var input=$("#touch-count"),count=input.valueAsNumber,state=touchState();
+  if(typeof count!=="number"||isNaN(count)||count!==Math.round(count)||count<0||count>TOUCH_ATTEMPTS){
+   input.setAttribute("aria-invalid","true");
+   tell("Enter a whole number from 0 to "+TOUCH_ATTEMPTS+".");
+   input.focus();return;
+  }
+  if(!state.draft)return;
+  state.results.push({method:state.draft.method,clean:count,at:Date.now()});
+  state.draft=null;
+  // The input is deliberately left alone on failure, so a refused write does
+  // not also throw away the number you just counted out on the pitch.
+  if(saveTouch(state))go("practice-saved");
+  else tell("Your result could not be saved. The number you entered is still here. Please try again.");
+ });
+}
+/* Progress leads with the one number that is actually comparable. The older
+   benchmark, match and forecast surfaces are still here, one tap down. */
+function viewTrainingProgress(){
+ var results=touchState().results,last=results[results.length-1],d=el('<div class="pilot">'+
+  '<section class="pilot-heading"><h1>Progress</h1><p>Look back at results you can compare.</p></section>'+
+  touchResultCard(results,last)+'</div>');
+ if(results.length>1){
+  var recent=results.slice(0,-1).slice(-5).reverse().map(function(r){
+   return '<li><div><strong>'+esc(TOUCH_SETUPS[r.method].name)+'</strong><span>'+esc(touchDate(r.at))+'</span></div>'+
+    '<b>'+r.clean+' of '+TOUCH_ATTEMPTS+'</b></li>';
+  }).join("");
+  d.appendChild(el('<section class="pilot-panel"><h2>Previous first-touch results</h2><ul class="pilot-history">'+recent+'</ul></section>'));
+ }
+ var guided=(Array.isArray(S.guidedLog)?S.guidedLog:[]).filter(function(entry){
+  return entry&&sessionById(entry.id)&&isFinite(entry.at)&&entry.at>0&&entry.at<=864e13;
+ });
+ var latestGuide=guided[guided.length-1];
+ if(latestGuide)d.appendChild(el('<section class="pilot-panel"><h2>Latest guided session</h2><p><strong>'+
+  esc(sessionById(latestGuide.id).name)+'</strong> · '+esc(touchDate(latestGuide.at))+'</p></section>'));
+ var more=el('<details class="pilot-panel"><summary>Benchmarks, match log and more</summary></details>');
+ more.appendChild(viewHub("track"));d.appendChild(more);
  return d;
 }
 var THEMES=[["pitch","Pitch"],["slate","Slate"],["clay","Clay"],["graphite","Graphite"],["light","Light"]];
@@ -2127,7 +2314,11 @@ function logRep(key,reps,q,fault){
 function drillTrend(key){
  var r=(S.reps||[]).filter(function(x){return x.k===key;});
  if(r.length<3)return null;
- var last=r.slice(-5),first=r.slice(0,Math.min(5,r.length));
+ // Disjoint windows. slice(-5) and slice(0,5) are the SAME five ratings at
+ // three to five entries, so 1,3,5 reported a change of zero -- and that zero
+ // fed repAdjust, which is what moves the attribute model between benchmarks.
+ var windowSize=Math.min(5,Math.floor(r.length/2));
+ var last=r.slice(-windowSize),first=r.slice(0,windowSize);
  var la=last.reduce(function(a,x){return a+x.q;},0)/last.length;
  var fa=first.reduce(function(a,x){return a+x.q;},0)/first.length;
  var faults={};r.slice(-10).forEach(function(x){if(x.f)faults[x.f]=(faults[x.f]||0)+1;});
@@ -2497,7 +2688,7 @@ function scaleSeq(seq,targetMin){
 
 /* ---- DATA EXPORT / IMPORT. One cleared cache should not destroy months. ---- */
 function exportData(){
- var payload={app:"MBE Total Football",version:"3.5",exported:new Date().toISOString(),state:S};
+ var payload={app:"MBE Total Football",version:APPVER,exported:new Date().toISOString(),state:S};
  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
  var a=document.createElement("a");
  a.href=URL.createObjectURL(blob);
@@ -2598,6 +2789,9 @@ function viewControl(){
   '<button class="btn ghost sm" data-rep="week">Week</button>'+
   '<button class="btn ghost sm" data-rep="month">Month</button></div>'+
  '</div>'));
+ // The theme button used to sit in the header, where tapping it mid-block
+ // re-rendered the guided session and reset the timer. It lives here now.
+ d.appendChild(el('<section class="card sp2"><h2>Display</h2><button class="btn ghost theme-setting sp" id="thm">Theme &middot; '+esc(themeLabel())+'</button></section>'));
  return d;
 }
 function bindControl(){
@@ -3118,7 +3312,9 @@ function load(){
   return s;
  }catch(e){return Object.assign({},DEFAULT,{v:3});}
 }
-function save(){try{localStorage.setItem("mbe_v2",JSON.stringify(S));}catch(e){}}
+/* Returns whether the write landed. Callers that changed S can then roll back
+   and say so, instead of showing a result the browser never stored. */
+function save(){try{localStorage.setItem("mbe_v2",JSON.stringify(S));return true;}catch(e){return false;}}
 
 /* ====================== NAV (hash-based, back button works) ====================== */
 function go(v){location.hash=v;}
@@ -3156,21 +3352,28 @@ function pickToday(){
 }
 
 /* ====================== RENDER ====================== */
+var lastRenderedRoute=null;
 function render(){
  try{
   if(typeof simStop==="function")simStop();
   var v=curHash();var root=document.getElementById("root");
+  // Leaving a guided session has to stop its interval. It used to keep ticking
+  // against a stage that no longer existed.
+  if(GUIDE.id && v!=="guided:"+GUIDE.id){clearInterval(GUIDE.iv);GUIDE.iv=null;GUIDE.running=false;}
   // C12 — nothing may stand between opening the file and a first logged rep.
   // The profile wizard used to be a hard gate here, which meant a new user met
   // ten screens of forms before they touched a ball. It is now something the
   // app asks for when it needs the numbers; the five-minute session comes
   // first, and even that is skippable.
-  if(!S.quickDone&&!S.onboarded&&v.indexOf("start")!==0&&v.indexOf("onb")!==0){
+  if(!S.quickDone&&!S.onboarded&&v.indexOf("start")!==0&&v.indexOf("onb")!==0&&v!=="practice"&&v!=="practice-saved"){
    location.replace("#start:0");return;}
   var body;
   if(v.indexOf("start")===0)body=viewStart(v.slice(6));
   else if(v.indexOf("onb")===0)body=viewOnb(v.slice(4));
   else if(v==="home")body=viewDash();
+  else if(v==="practice")body=viewTouch();
+  else if(v==="practice-saved")body=viewTouchSaved();
+  else if(v==="track")body=viewTrainingProgress();
   else if(v==="skills")body=viewSkills();
   else if(v.indexOf("drill:")===0)body=viewDrill(v.slice(6));
   else if(v.indexOf("guided:")===0)body=viewGuided(v.slice(7));
@@ -3189,6 +3392,7 @@ function render(){
   else if(v==="more")body=viewMoreIndex();
   else if(v==="techs")body=viewMastery2();
   else if(v.indexOf("tech:")===0)body=viewTech(v.slice(5));
+  else if(v==="become")body=viewBecome();
   else if(v==="bench")body=viewBench();
   else if(v==="scen")body=viewScen();
   else if(v==="path")body=viewPath();
@@ -3226,7 +3430,8 @@ function render(){
   main.querySelector("#page").appendChild(body);
   root.appendChild(main);
   bind(v);
- on("#thm","click",function(){setTheme(nextTheme());render();});
+  if(v==="practice"||v==="practice-saved")bindTouch();
+  on("#thm","click",function(){setTheme(nextTheme());render();var t=$("#thm");if(t)t.focus();});
   if(v==="match")bindMatch();
   if(v==="strategy")bindStrategy();
   if(v==="bench")bindBench();
@@ -3246,6 +3451,7 @@ function render(){
   if(v.indexOf("partner:")===0)bindRepLog(v.slice(8)==="rondo"?"wallpass":"receive");
   touchRecent(v);
   if(v==="more")bindMoreIndex();
+  if(v==="become")bindBecome();
   if(v.indexOf("tech:")===0)bindTech(v.slice(5));
   if(v.indexOf("cns:")===0){var cx=cnsById(v.slice(4));if(cx&&cx.tech)bindRepLog(cx.tech);}
   // four-layer mastery toggles on a drill page
@@ -3271,6 +3477,13 @@ function render(){
   if(v==="cue"){on("#cuUp","click",function(){S.cueLevel=cueLevel()+1;save();render();});
                 on("#cuDown","click",function(){S.cueLevel=cueLevel()-1;save();render();});}
   window.scrollTo(0,0);
+  // Move focus to the new page heading on a real route change, so a screen
+  // reader and a keyboard both land on the content rather than the header.
+  if(v!==lastRenderedRoute){
+   var heading=main.querySelector("h1");
+   if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+   lastRenderedRoute=v;
+  }
  }catch(e){
   document.getElementById("root").innerHTML='<div class="crash"><h2>Something hiccuped</h2><p class="muted" style="margin:10px 0">The app caught an error instead of crashing. Your data is safe.</p><button class="btn" onclick="location.hash=\'home\';location.reload()">Reload</button><pre class="dim" style="margin-top:16px;font-size:10px;text-align:left;overflow:auto">'+esc(e&&e.message||e)+'</pre></div>';
  }
@@ -3286,7 +3499,6 @@ function chrome(v){
     '<div style="width:34px;height:34px;border-radius:9px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:700;color:#17120a;font-family:var(--dsp);font-size:17px">M</div>'+
     '<div><div style="font-weight:800;font-size:15px">'+(v.indexOf("start")===0?"Five minutes":"Setting you up")+'</div>'+
     '<div class="dim" style="font-size:10px">MBE’s Total Football</div></div></div>'+
-   '<button class="themebtn" id="thm">'+themeLabel()+'</button>'+
    '</div></div></header>');
  }
  var atHome=(v==="home");
@@ -3295,25 +3507,27 @@ function chrome(v){
    '<div class="hbar">'+
      '<div class="row" style="min-width:0">'+
        (atHome?'<div style="width:34px;height:34px;border-radius:9px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:700;color:#17120a;font-family:var(--dsp);font-size:17px;letter-spacing:.02em">M</div>'
-              :'<button class="icobtn" id="back">‹</button>')+
+              :'<button class="icobtn" id="back" aria-label="Back">‹</button>')+
        '<div style="min-width:0"><div style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(title)+'</div>'+
        '<div class="dim" style="font-size:10px">'+(atHome?"v"+APPVER+" · "+BUILTON:"MBE\'s Total Football")+'</div></div>'+
      '</div>'+
      '<div class="row">'+
-       (atHome?'':'<button class="icobtn" id="home">⌂</button>')+
-       '<button class="themebtn" id="thm">'+themeLabel()+'</button>'+'<button class="icobtn" id="share">⤴</button>'+
+       (atHome?'':'<button class="icobtn" id="home" aria-label="Today">⌂</button>')+
+       '<button class="icobtn" id="share" aria-label="Share app">⤴</button>'+
      '</div>'+
    '</div>'+
-   '<div class="tabs">'+tabs(v)+'</div>'+
+   '<nav class="tabs" aria-label="Main navigation">'+tabs(v)+'</nav>'+
  '</div></header>');
  return h;
 }
 function pageTitle(v){
+ if(v==="become")return "Become";
  if(v.indexOf("flow:")===0){var f=flowById(v.slice(5));return f?f.title:"Flow";}
  if(v.indexOf("cond:")===0){var c=condById(v.slice(5));return c?c.title:"Session";}
  if(v.indexOf("drill:")===0){var pr=decodeURIComponent(v.slice(6)).split("|");return pr[1]||"Drill";}
  if(v.indexOf("guided:")===0){var s=sessionById(v.slice(7));return s?s.name:"Session";}
  if(v==="skills")return "Skills";
+ if(v==="practice"||v==="practice-saved")return "First touch";
  if(v.indexOf("partner:")===0){var p=partnerById(v.slice(8));return p?p.n:"Partner work";}
  if(v.indexOf("read:")===0){var r=casById(v.slice(5));return r?r.n:"Live read";}
  if(HUBS[v])return HUBS[v].n;
@@ -3333,7 +3547,8 @@ var TABMAP={
 };
 function tabFor(v){
  var base=v.split(":")[0];
- if(base==="home")return "home";
+ if(["home","practice","practice-saved"].indexOf(base)>=0)return "home";
+ if(["train","read","track","more"].indexOf(base)>=0)return base;
  for(var k in TABMAP)if(TABMAP[k].indexOf(base)>=0)return k;
  return null;
 }
@@ -3343,7 +3558,7 @@ function tabs(v){
  if(v==="more")cur="more";
  if(cur==="you")cur="more"; // the You hub lives under More now
  return T.map(function(t){
-  return '<button class="tab'+(cur===t[0]?" on":"")+'" data-go="'+t[0]+'">'+t[1]+'</button>';}).join("");
+  return '<button class="tab'+(cur===t[0]?" on":"")+'" data-go="'+t[0]+'"'+(cur===t[0]?' aria-current="page"':"")+'>'+t[1]+'</button>';}).join("");
 }
 
 /* keep building views + bind in next block */
@@ -4689,7 +4904,7 @@ function viewStart(step){
    '<span class="lbl" style="color:var(--amber)">Five minutes, starting now</span>'+
    '<div style="font-family:var(--dsp);font-size:25px;font-weight:700;margin:4px 0 7px">What goes wrong first?</div>'+
    '<div class="note">Pick the one that costs you most in a real game. You are not committing to anything — this picks your first drill, and the app will correct it from your own data soon enough.</div></div>'));
-  var l=el('<div class="list sp"></div>');
+  var l=el('<div class="pilot-options sp"></div>');
   QUICKSTART.forEach(function(q){
    var on=S.quickPick===q.id;
    var b=el('<button class="card tap" style="text-align:left;width:100%;border-color:'+(on?"var(--amber)":"var(--line)")+';background:'+(on?"#e8b04b12":"var(--s1)")+'">'+
@@ -4757,7 +4972,7 @@ function viewStart(step){
   '<div style="font-size:var(--t3);font-weight:600">'+esc(domName(pick.dom))+'</div>'+
   '<div class="note sp">That number came from the set you just did — your rep count and your own honesty about the quality. It is not a guess and it is not a welcome score. It is the line everything from here is measured against.</div></div>'));
  d.appendChild(el('<div class="card2box ok sp"><div class="boxh" style="color:var(--good)">The loop is now running</div>'+
-  '<div class="muted" style="font-size:var(--t2);line-height:1.55">Log this drill again and the app compares the two. Three sets in, it will tell you whether it is improving, stalling or getting worse — and if it stalls, it changes the prescription rather than telling you to try harder.</div></div>'));
+  '<div class="muted" style="font-size:var(--t2);line-height:1.55">Log this drill again and the app compares an earlier group of sets against a later one. That comparison needs at least four sets before it can say anything, and it is still your own rating of the quality — the measured number lives in the first-touch practice.</div></div>'));
  d.appendChild(el('<div class="sec-l">When you are ready for more</div>'));
  d.appendChild(el('<button class="card tap row between" style="width:100%;text-align:left" data-go="bench">'+
   '<span style="flex:1"><b style="font-size:var(--t3)">The full picture</b>'+
@@ -4773,7 +4988,13 @@ function viewStart(step){
 function bindStart(step){
  step=parseInt(step,10)||0;
  document.querySelectorAll("[data-qpick]").forEach(function(b){
-  b.addEventListener("click",function(){S.quickPick=b.getAttribute("data-qpick");save();go("start:1");});});
+  b.addEventListener("click",function(){
+   S.quickPick=b.getAttribute("data-qpick");
+   // First touch is the one goal with a measured protocol behind it, so it
+   // goes straight to the practice instead of the generic five-minute set.
+   if(S.quickPick==="touch"){S.quickDone=true;save();go("practice");return;}
+   save();go("start:1");
+  });});
  on("#qskip","click",function(){S.quickDone=true;save();go("home");});
  on("#qback","click",function(){go("start:0");});
  on("#qdone","click",function(){go("start:2");});
@@ -4785,9 +5006,9 @@ function bindStart(step){
     document.querySelectorAll("[data-qq]").forEach(function(x){x.className="btn ghost sm";});
     b.className="btn sm";});});
   on("#q_save","click",function(){
-   var n=parseInt(($("#q_n")||{}).value,10);
+   var n=($("#q_n")||{}).valueAsNumber;
    var m=$("#q_msg");
-   if(!n||isNaN(n)){if(m){m.textContent="How many did you do? Any honest number works.";m.style.color="var(--bad)";}return;}
+   if(typeof n!=="number"||isNaN(n)||n!==Math.round(n)||n<1){if(m){m.textContent="Enter the number of reps you completed, as a whole number.";m.style.color="var(--bad)";}return;}
    if(!q){if(m){m.textContent="Pick a quality from 1 to 5.";m.style.color="var(--bad)";}return;}
    var pick=quickById(S.quickPick);
    // the same logRep the whole engine already reads, so this first set feeds
@@ -4809,8 +5030,20 @@ function bindStart(step){
    are declared here only so the raw template runs. v7.3 and v7.4 both shipped
    reading "7.2" on every screen, because the build stamped BUILTON and left
    APPVER alone — so there was no way to tell a new build from an old one. */
-var BUILTON="22 Nov 19:15";var APPVER="7.7";
+var BUILTON="27 Nov 18:17";var APPVER="7.8";
 var CHANGELOG=[
+ {v:"7.8",d:"28 Nov 2026",head:"A first touch you can actually measure",
+  New:[
+   ["First-touch practice","Pick the setup you have — wall, partner, or a ball and two markers — run 20 attempts against one success rule and record the count. Each setup keeps its own baseline, because comparing a wall to a partner is not a comparison."],
+   ["Today follows the goal you picked","It opens on your focus, the next action and your latest result. Choosing first touch on the opening screen now takes you into the practice instead of a generic five-minute set."],
+   ["Progress leads with the comparable number","Clean touches, the setup and the date. Benchmarks, the match log and the rest are one tap down."]],
+  Fixed:[
+   ["The plan checkmark told the truth","Two taps made two records and a reload showed the work as undone. One record per drill per day now, read back from storage. Those logs drive the limiter and the staleness check, so a double tap moved the advice as well as the history."],
+   ["Quality trends stopped reading zero","The trend compared the first five ratings with the last five. At three to five sets those are the same five ratings, so 1, 3, 5 reported no change. The windows no longer overlap."],
+   ["Guided sessions keep their clock","Timer controls sit above the demo instead of ~900px down a phone screen. Changing theme no longer rewinds a running block, leaving the session stops the clock, and finishing is recorded rather than announced."],
+   ["Session length matched the blocks","A plan could say 8 minutes while its blocks added up to 23. Both numbers are shown when they differ."],
+   ["Phone navigation","All five destinations sit in a bottom bar at phone width — More used to fall off the row at 320px — with 44px targets, labelled controls and focus moved to the heading on each screen."]],
+  Open:[["One skill, not all of them","First touch is the only goal with a measured protocol behind it. The others still use the older rep-and-rating path until each has a setup and a success rule of its own."]]},
  {v:"7.7",d:"22 Nov 2026",head:"Install it on your phone. It keeps itself current.",
   New:[
    ["A real app on the home screen","Add to Home Screen now gives a standalone app with its own icon, no browser bar, and the whole thing works with no signal — on a pitch, in a hall, anywhere."],
@@ -6898,12 +7131,19 @@ function isCore(p){return COREPILL.indexOf(p)>=0;}
 /* ---- one-tap logging ------------------------------------------------------
    The adaptive layer is only as good as the signal, and until now there was
    no signal at all. One tap per block, no form, no second screen. */
+/* dlog feeds pillarGap, starved() and the forecast, so a double tap did not
+   just duplicate a row -- it moved the advice. One record per drill per local
+   calendar day, and the write rolls back if storage refuses it. */
+function drilledToday(id){
+ var day=new Date().toDateString();
+ return (S.dlog||[]).some(function(entry){return entry.id===id&&new Date(entry.at).toDateString()===day;});
+}
 function logDrill(id){
- var x=DRILL[id];if(!x)return;
- S.dlog=S.dlog||[];
- S.dlog.push({at:Date.now(),id:id,p:x.pillar,c:couplingOf(id)});
- if(S.dlog.length>800)S.dlog=S.dlog.slice(-800);
- save();
+ var x=DRILL[id];if(!x||drilledToday(id))return false;
+ var old=S.dlog;
+ S.dlog=(old||[]).concat([{at:Date.now(),id:id,p:x.pillar,c:couplingOf(id)}]).slice(-800);
+ if(save())return true;
+ S.dlog=old;return false;
 }
 function daysSince(ts){return Math.floor((Date.now()-ts)/864e5);}
 /* Null means never, which is worse than stale and sorts accordingly. */
@@ -7053,7 +7293,11 @@ function todayPlan(){
    note:"Long exhale, hold whatever felt tightest, name one thing that improved."}],
   why:"Where the pattern consolidates. Skipping it costs you the session."});
 
- return {shape:sh,fatigue:fat,scale:scale,total:total,capId:capId,cap:cap,
+ // total is what the blocks actually add up to; requested is the adjusted
+ // target. They diverged by 15 minutes on an 8-minute session and the screen
+ // showed only the target.
+ return {shape:sh,fatigue:fat,scale:scale,
+  total:blocks.reduce(function(sum,block){return sum+block.min;},0),requested:total,capId:capId,cap:cap,
   core:core,split:{core:Math.round(corePct*100),other:Math.round(othPct*100),fit:Math.round(fitPct*100)},
   blocks:blocks,cut:(scale<1),boost:(scale>1),warn:sprintWarn()};
 }
@@ -7142,6 +7386,7 @@ function viewToday(){
   '<span class="lbl" style="color:var(--amber)">'+day+' \u00b7 '+esc(p.shape.n)+' day</span>'+
   '<div style="font-family:var(--dsp);font-size:24px;font-weight:700;margin:3px 0 5px">'+p.total+' minutes</div>'+
   '<div class="note">'+esc(p.shape.note)+'</div>'+
+  (p.total!==p.requested?'<div class="note sp">The blocks add up to '+p.total+' minutes. Your adjusted target is '+p.requested+' minutes.</div>':'')+
   splitBar(p.split)+
   (p.cut?'<div class="card2box sp" style="border-color:var(--amber)"><div class="boxh" style="color:var(--amber)">Cut for your energy</div><div class="muted" style="font-size:var(--t2)">Energy '+p.fatigue+'/10, so the session is shorter rather than abandoned. The split holds.</div></div>':'')+
   (p.boost?'<div class="card2box ok sp"><div class="boxh" style="color:var(--good)">You are fresh</div><div class="muted" style="font-size:var(--t2)">Energy '+p.fatigue+'/10 \u2014 session extended.</div></div>':'')+
@@ -7173,23 +7418,31 @@ function viewToday(){
    btn.setAttribute("data-go",it.go);
    row.appendChild(btn);
    if(it.id){
-    var dn=el('<button class="tap" style="flex:none;width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--s1);color:var(--mut);font-size:15px;font-weight:700">\u2713</button>');
-    (function(id,el2){
-     el2.addEventListener("click",function(ev){
+    // The button reads from the log rather than from whether it was tapped in
+    // this page session, so a reload no longer shows logged work as undone.
+    var logged=drilledToday(it.id);
+    var dn=el('<button class="plan-check" type="button" aria-pressed="'+logged+'"></button>');
+    (function(id,name,button){
+     function update(done){
+      button.setAttribute("aria-pressed",done);
+      button.setAttribute("aria-label",done?name+": logged today":"Mark "+name+" done");
+      button.textContent=done?"\u2713":"+";
+     }
+     update(logged);
+     button.addEventListener("click",function(ev){
       ev.stopPropagation();
-      logDrill(id);
-      el2.style.borderColor="var(--good)";el2.style.color="var(--good)";
-      el2.style.background="var(--good)22";
-      toast("Logged");
+      if(drilledToday(id))return;
+      if(logDrill(id)){update(true);toast("Drill logged");}
+      else toast("Could not save this drill. Try again.");
      });
-    })(it.id,dn);
+    })(it.id,it.name,dn);
     row.appendChild(dn);
    }
    l.appendChild(row);});
   d2.appendChild(l);
   d2.appendChild(el('<div class="note" style="margin:-2px 0 4px">'+esc(b.why)+'</div>'));
  });
- d2.appendChild(el('<div class="note sp" style="text-align:center">Tap \u2713 on each block. One tap is the whole log \u2014 it is what makes the limiter, the staleness check and the forecast work at all.</div>'));
+ d2.appendChild(el('<div class="note sp" style="text-align:center">Tap + to mark a drill done today. One tap is the whole log \u2014 it is what makes the limiter, the staleness check and the forecast work at all. It records that you did it, not how well: the measured number lives in the first-touch practice.</div>'));
  d2.appendChild(el('<button class="btn ghost full sp" data-go="plan">Change length, frequency or horizon \u203a</button>'));
  return d2;
 }
@@ -8840,6 +9093,506 @@ var SESSIONS=[
 function findDrill(pillar,name){for(var i=0;i<BANK.length;i++)if(BANK[i].pillar===pillar)for(var j=0;j<BANK[i].drills.length;j++)if(BANK[i].drills[j].n===name)return {p:BANK[i],d:BANK[i].drills[j]};return null;}
 function sessionById(id){for(var i=0;i<SESSIONS.length;i++)if(SESSIONS[i].id===id)return SESSIONS[i];return null;}
 
+/* ==========================================================================
+   BECOME — the aspiration engine
+   --------------------------------------------------------------------------
+   The app used to open by asking what goes wrong. That is a remedial model:
+   it finds your worst thing and trains it until it is no longer your worst
+   thing. Run it long enough and you get a player with no obvious holes and
+   no identity either, because nothing in the model ever asks what you are
+   trying to BECOME.
+
+   This inverts it. You name an archetype, or players, or both. The app
+   decomposes that into TRAITS, ranks them by how much the thing you want
+   actually depends on them, and builds a path.
+
+   Three design positions are baked in, and they are arguable, so they are
+   stated rather than hidden:
+
+   1. CRITICAL-TO-QUALITY FIRST, WITH A FLOOR.
+      Not foundation-first. Training every fundamental to mastery before
+      building a signature is how people spend two years on cone work and
+      never develop a game. But a signature sitting on nothing collapses —
+      a roulette without sole control is a turnover — so each trait names
+      the floor beneath it, and the floor gates the signature. You build
+      the minimum that the signature stands on, then the signature.
+
+   2. PHYSICAL WORK ENTERS WHEN TECHNIQUE BECOMES THE LIMITER UNDER SPEED.
+      Not from day one, not only at plateau. The trigger is measurable:
+      you can execute slow and it falls apart fast. Ladders and bands
+      before that point are fitness wearing a football shirt.
+
+   3. THE LEVER YOU WIN WITH GETS TAKEN AWAY.
+      An athletic player beats people with pace while the technique stays
+      unbuilt, and the result flatters them into thinking it is built.
+      Whatever you currently win with, the signature phase removes it, so
+      the skill has to do the work. This is the single most important
+      thing in the file.
+   ========================================================================== */
+
+/* TRAITS — the atomic capabilities an identity is assembled from. Each one
+   names the pillar it is trained in and the floor it cannot stand without. */
+var TRAIT={
+ closectrl:{n:"Close control under contact",p:"ballmastery",
+   d:"The ball stays yours with someone touching you.",floor:null},
+ firsttouch:{n:"Directional first touch",p:"receiving",
+   d:"The first touch is the move, not the preparation for it.",floor:"closectrl"},
+ halfturn:{n:"The half-turn",p:"receiving",
+   d:"Receiving on the half so you are already facing forward.",floor:"firsttouch"},
+ pressres:{n:"Press resistance",p:"shielding",
+   d:"Pressure arrives and you still have options.",floor:"closectrl"},
+ onevone:{n:"Beating a man",p:"dribbling",
+   d:"One defender, one duel, and you come out the other side.",floor:"closectrl"},
+ carry:{n:"Carrying at speed",p:"dribbling",
+   d:"Ground eaten with the ball still under control.",floor:"closectrl"},
+ scan:{n:"The picture before the ball",p:"scanning",
+   d:"You knew what you were doing before it arrived.",floor:null},
+ passrange:{n:"Range and weight of pass",p:"passing",
+   d:"Any distance, the weight you intended.",floor:null},
+ disguise:{n:"Disguise",p:"passing",
+   d:"Your body says one thing and the ball does another.",floor:"passrange"},
+ weakfoot:{n:"Two-footedness",p:"weakfoot",
+   d:"Neither side is a tell.",floor:null},
+ accel:{n:"First-step acceleration",p:"agility",
+   d:"The first three steps, which is where duels are decided.",floor:null},
+ cod:{n:"Change of direction",p:"agility",
+   d:"Turning without braking the whole body.",floor:null},
+ engine:{n:"Repeat-sprint engine",p:"aerobic",
+   d:"The eightieth sprint looks like the first.",floor:null},
+ finish:{n:"Finishing",p:"finishing",
+   d:"The chance goes in.",floor:null},
+ firsttime:{n:"First-time execution",p:"finishing",
+   d:"No touch to settle, because there was no time for one.",floor:"finish"},
+ arrive:{n:"Timing of arrival",p:"finishing",
+   d:"Being there exactly when the ball is.",floor:null},
+ duel:{n:"The physical duel",p:"shielding",
+   d:"Contact does not change what you were going to do.",floor:null},
+ tempo:{n:"Tempo control",p:"passing",
+   d:"The game runs at the speed you choose.",floor:"passrange"},
+ setplay:{n:"Set pieces",p:"setpiece",
+   d:"The only moments with no defender and no clock.",floor:null}
+};
+
+/* ARCHETYPES — the six identities the app owns. `ctq` is ordered: the first
+   trait is what the archetype lives or dies on. */
+var ARCHE={
+ sorcerer:{n:"The Sorcerer",c:"#C77DAD",icon:"✦",
+  line:"Space where there was none.",
+  d:"Lives in the tightest areas on the pitch and comes out with the ball. Beats people in a phone box, not in a sprint.",
+  ctq:{closectrl:5,onevone:5,pressres:4,halfturn:4,disguise:3,weakfoot:3,cod:2},
+  tell:"If you need five yards to be effective, you are not this."},
+ regista:{n:"The Regista",c:"#4F8FCE",icon:"◈",
+  line:"The game runs at your speed.",
+  d:"Sets the rhythm from deep. Rarely sprints, is never surprised, and every ball leaves at the weight it was meant to.",
+  ctq:{scan:5,passrange:5,tempo:4,halfturn:4,pressres:3,weakfoot:3,disguise:2},
+  tell:"If you are the quickest thing about your game, this is the wrong path."},
+ glider:{n:"The Glider",c:"#D9534F",icon:"➤",
+  line:"Gone before the decision is made.",
+  d:"Covers ground with the ball at pace and finishes what the run creates. Wins the duel before contact happens.",
+  ctq:{carry:5,accel:5,finish:4,cod:4,arrive:3,engine:3,closectrl:2},
+  tell:"Ground covered is only an advantage if the ball comes with you."},
+ destroyer:{n:"The Destroyer",c:"#7BAE7F",icon:"◆",
+  line:"The game dies where you are.",
+  d:"Reads it early, arrives first, and gives it back simply. The engine and the picture matter more than the trick.",
+  ctq:{scan:5,cod:5,engine:4,duel:4,pressres:3,passrange:3,accel:3},
+  tell:"Winning it back is half the job. Keeping it is the other half."},
+ poacher:{n:"The Poacher",c:"#E8B04B",icon:"●",
+  line:"There at exactly the right moment.",
+  d:"Does almost nothing for eighty minutes and decides the game twice. Movement and the first-time finish.",
+  ctq:{arrive:5,firsttime:5,finish:4,accel:4,duel:3,closectrl:2,weakfoot:3},
+  tell:"If you need two touches in the box, the chance is already gone."},
+ carrier:{n:"The Carrier",c:"#48C9B0",icon:"▲",
+  line:"You take the whole team up the pitch.",
+  d:"Receives under pressure, drives through the middle third, and arrives in the box having started the move.",
+  ctq:{carry:5,duel:4,pressres:4,passrange:4,accel:3,arrive:3,engine:3},
+  tell:"Carrying is not dribbling. You are moving the team, not beating a man."}
+};
+
+/* PLAYERS — the other way in. Each decomposes into the same traits, so
+   naming players and picking an archetype produce the same kind of profile
+   and can be blended freely. `sig` is the one action that player is FOR;
+   it is what the curriculum is ultimately pointed at. */
+var PLAYER={
+ zidane:{n:"Zidane",a:"sorcerer",tags:["Half-turn","Press resistance"],
+  dna:{halfturn:5,closectrl:5,pressres:5,duel:4,scan:4,passrange:3,disguise:3},
+  sig:"Receives facing his own goal with two men on him, turns out through both."},
+ hazard:{n:"Hazard",a:"sorcerer",tags:["Low centre","1v1"],
+  dna:{onevone:5,closectrl:5,accel:4,pressres:4,cod:4,duel:3},
+  sig:"Invites contact at full speed and comes out the other side still balanced."},
+ riquelme:{n:"Riquelme",a:"sorcerer",tags:["Slow is a weapon","Disguise"],
+  dna:{closectrl:5,disguise:5,scan:5,passrange:4,tempo:4,pressres:3},
+  sig:"Stops the game dead, then plays the pass nobody saw."},
+ iniesta:{n:"Iniesta",a:"sorcerer",tags:["La Croqueta","Tight space"],
+  dna:{closectrl:5,pressres:5,onevone:4,halfturn:4,scan:4,weakfoot:4},
+  sig:"Two touches with the inside of each foot and the press is behind him."},
+ ronaldinho:{n:"Ronaldinho",a:"sorcerer",tags:["Elastico","Improvisation"],
+  dna:{onevone:5,closectrl:5,disguise:5,weakfoot:4,carry:3},
+  sig:"Shows the ball outside and takes it inside in the same motion."},
+
+ pirlo:{n:"Pirlo",a:"regista",tags:["Range","Never hurried"],
+  dna:{passrange:5,scan:5,tempo:5,halfturn:4,disguise:4,setplay:4,pressres:3},
+  sig:"One touch to set, one to switch the field forty metres."},
+ busquets:{n:"Busquets",a:"regista",tags:["The half-turn","Always free"],
+  dna:{scan:5,halfturn:5,pressres:5,tempo:4,passrange:4,closectrl:3},
+  sig:"Receives on the half-turn in traffic and the press is instantly wrong."},
+ xabi:{n:"Xabi Alonso",a:"regista",tags:["Weight of pass","Switch"],
+  dna:{passrange:5,scan:4,tempo:4,weakfoot:4,setplay:4,halfturn:3},
+  sig:"The diagonal that lands on the winger's outside foot in stride."},
+ modric:{n:"Modrić",a:"regista",tags:["Carry and release","Two-footed"],
+  dna:{carry:4,scan:5,passrange:5,weakfoot:5,pressres:4,engine:4,closectrl:4},
+  sig:"Carries out of the press, then releases with the outside of the foot."},
+
+ henry:{n:"Henry",a:"glider",tags:["Glide","Far corner"],
+  dna:{carry:5,accel:5,finish:5,arrive:4,closectrl:3,cod:3},
+  sig:"Comes in off the left and side-foots across the keeper."},
+ mbappe:{n:"Mbappé",a:"glider",tags:["Straight-line","First step"],
+  dna:{accel:5,carry:5,finish:4,arrive:4,cod:3,engine:3},
+  sig:"Knocks it past and the duel is over before contact."},
+ saka:{n:"Saka",a:"glider",tags:["Cut inside","Repeatable"],
+  dna:{onevone:4,carry:4,accel:4,finish:4,weakfoot:4,engine:4,cod:4},
+  sig:"Outside first to earn the inside, then the far corner."},
+ robben:{n:"Robben",a:"glider",tags:["One move, unstoppable"],
+  dna:{onevone:5,accel:4,finish:5,cod:4,weakfoot:2,carry:4},
+  sig:"Everyone knows it is coming inside onto the left and it still works."},
+
+ kante:{n:"Kanté",a:"destroyer",tags:["Reads it early","Never stops"],
+  dna:{scan:5,cod:5,engine:5,duel:4,accel:4,pressres:4,closectrl:3},
+  sig:"Arrives a second before the pass does and it is simply gone."},
+ makelele:{n:"Makelélé",a:"destroyer",tags:["Positioning","Simple"],
+  dna:{scan:5,cod:4,duel:4,pressres:4,passrange:3,engine:4},
+  sig:"Is always exactly where the ball was going to be played."},
+ casemiro:{n:"Casemiro",a:"destroyer",tags:["Duel","Screen"],
+  dna:{duel:5,scan:4,passrange:4,engine:4,cod:3,pressres:4},
+  sig:"Wins the contact and the ball goes forward on the next touch."},
+
+ inzaghi:{n:"Inzaghi",a:"poacher",tags:["Movement","Half a yard"],
+  dna:{arrive:5,firsttime:5,finish:4,accel:4,scan:4},
+  sig:"Moves on the defender's blind side and only needs one touch."},
+ haaland:{n:"Haaland",a:"poacher",tags:["Box presence","One touch"],
+  dna:{arrive:5,firsttime:5,finish:5,duel:5,accel:4},
+  sig:"Attacks the near post and finishes first time with either foot."},
+ raul:{n:"Raúl",a:"poacher",tags:["Anticipation","Composure"],
+  dna:{arrive:5,finish:4,firsttime:4,scan:4,closectrl:3},
+  sig:"Reads the rebound before the shot is struck."},
+
+ pogba:{n:"Pogba",a:"carrier",tags:["Drive","Range","Frame"],
+  dna:{carry:5,duel:5,passrange:5,pressres:4,arrive:4,weakfoot:4,closectrl:4},
+  sig:"Takes it off the back line, drives forty metres, and switches it."},
+ vieira:{n:"Vieira",a:"carrier",tags:["Stride","Duel"],
+  dna:{carry:5,duel:5,engine:4,passrange:3,arrive:4,pressres:4},
+  sig:"Wins it, and the first thing that happens is twenty metres of ground."},
+ bellingham:{n:"Bellingham",a:"carrier",tags:["Box to box","Arrival"],
+  dna:{carry:4,duel:4,arrive:5,engine:5,pressres:4,finish:4,scan:4},
+  sig:"Starts the move in his own half and finishes it in the box."},
+ gerrard:{n:"Gerrard",a:"carrier",tags:["Drive","Strike"],
+  dna:{carry:4,passrange:5,duel:4,arrive:4,finish:4,engine:4,setplay:4},
+  sig:"Drives through the middle and hits it before anyone sets."},
+ yaya:{n:"Yaya Touré",a:"carrier",tags:["Unstoppable carry"],
+  dna:{carry:5,duel:5,pressres:5,closectrl:4,arrive:4,finish:3},
+  sig:"Three players bounce off him and the ball never leaves his foot."}
+};
+
+/* The lever you currently win with. Whatever it is, the signature phase
+   takes it away, because a skill that only works when the lever is
+   available has not been built — it has been compensated for. */
+var LEVER={
+ pace:{n:"My pace",d:"I get there first and that settles most duels.",
+  kill:"Every signature rep is scored at walking pace. If it only works at speed, it is your legs doing it, not your technique.",
+  watch:"accel"},
+ power:{n:"My strength",d:"Contact does not bother me and I win most physical duels.",
+  kill:"Arm bar removed, feet closer together. If you cannot do it without leaning on someone, the skill is not there yet.",
+  watch:"duel"},
+ engine:{n:"My engine",d:"I outlast people — I am still going when they are not.",
+  kill:"Scored on the FIRST rep of the set, fresh. Outlasting people hides a technique that was never sharp, only repeated.",
+  watch:"engine"},
+ technical:{n:"My touch",d:"My technique is ahead of my athleticism.",
+  kill:"Every signature rep gets an external pace: a called cue, a timer, a second ball. Clean technique in your own time is a different skill from technique on the clock.",
+  watch:"closectrl"},
+ nothing:{n:"Nothing yet",d:"Nothing about my game is carrying the rest of it.",
+  kill:"No lever removed. Build the floor first — there is nothing to constrain until something works.",
+  watch:null}
+};
+
+/* ---- the blend ---------------------------------------------------------
+   An archetype and a set of players produce the same shape of thing — a
+   weighted trait profile — so they can be mixed without the model caring
+   which one you used. Naming two players who pull in different directions
+   is allowed and is the point: a Hazard/Zidane blend is a real thing and
+   it looks different from either of them alone. */
+function becomeState(){
+ S.become=S.become||{arch:null,players:[],lever:null};
+ if(!S.become.players)S.become.players=[];
+ return S.become;
+}
+function becomeSet(k,v){becomeState()[k]=v;save();}
+function becomeTogglePlayer(id){
+ var b=becomeState(),i=b.players.indexOf(id);
+ if(i<0){if(b.players.length>=3)b.players.shift();b.players.push(id);}
+ else b.players.splice(i,1);
+ save();
+}
+function becomeChosen(){var b=becomeState();return !!(b.arch||b.players.length);}
+
+/* Archetype weights and player DNA are both on a 0-5 scale, so they add
+   directly. The archetype carries slightly more weight than any single
+   player: picking one is a statement about the ROLE, and a role outranks
+   a stylistic influence. */
+function blendProfile(){
+ var b=becomeState(),acc={},k;
+ if(b.arch&&ARCHE[b.arch]){
+  var c=ARCHE[b.arch].ctq;
+  for(k in c)if(TRAIT[k])acc[k]=(acc[k]||0)+c[k]*1.35;
+ }
+ b.players.forEach(function(pid){
+  var p=PLAYER[pid];if(!p)return;
+  for(var t in p.dna)if(TRAIT[t])acc[t]=(acc[t]||0)+p.dna[t];
+ });
+ var out=[];
+ for(k in acc)out.push({t:k,w:acc[k]});
+ out.sort(function(x,y){return y.w-x.w;});
+ var max=out.length?out[0].w:1;
+ out.forEach(function(o){o.pct=Math.round(o.w/max*100);});
+ return out;
+}
+
+/* The floor chain. A trait that stands on another trait cannot be trained
+   before it — the roulette without sole control underneath is a turnover
+   with a flourish on it. */
+function floorChain(t){
+ var out=[],seen={},cur=TRAIT[t]&&TRAIT[t].floor;
+ while(cur&&!seen[cur]){seen[cur]=1;out.push(cur);cur=TRAIT[cur]&&TRAIT[cur].floor;}
+ return out;
+}
+
+/* Logged volume in a pillar. The physical block is gated on this, because
+   "technique is the limiter under speed" is only a meaningful statement
+   once there is some technique to be limited. */
+function pillarReps(p){
+ var n=0;(S.dlog||[]).forEach(function(e){if(e&&e.p===p)n++;});
+ return n;
+}
+var PHYS_TRAITS={accel:1,cod:1,engine:1};
+var PHYS_GATE=12;   // logged technical reps before speed work earns its place
+
+function becomePlan(){
+ var prof=blendProfile();
+ if(!prof.length)return null;
+ var b=becomeState();
+ var tech=prof.filter(function(o){return !PHYS_TRAITS[o.t];});
+ var phys=prof.filter(function(o){return !!PHYS_TRAITS[o.t];});
+ var top=tech.slice(0,3);
+ var lead=top[0];
+
+ // FLOOR — every floor trait under the top three, de-duplicated and ordered
+ var floors=[],seen={};
+ top.forEach(function(o){
+  floorChain(o.t).forEach(function(f){if(!seen[f]){seen[f]=1;floors.push(f);}});
+ });
+
+ function pick(traitId,minC,n,avoid){
+  var tr=TRAIT[traitId];if(!tr)return [];
+  var pool=drillsIn(tr.p).filter(function(d){
+   return couplingOf(d.id)>=minC && avoid.indexOf(d.id)<0 &&
+          (typeof drillBlocked!=="function"||!drillBlocked(d.id));
+  });
+  pool.sort(function(x,y){return couplingOf(y.id)-couplingOf(x.id);});
+  var out=pool.slice(0,n);
+  out.forEach(function(d){avoid.push(d.id);});
+  return out;
+ }
+
+ var used=[],phases=[];
+
+ phases.push({k:"FLOOR",n:"The floor",c:"#7BAE7F",
+  why:floors.length
+   ? "What your signature stands on. "+floors.map(function(f){return TRAIT[f].n.toLowerCase();}).join(" and ")+" — build this to a standard and the rest holds. Skip it and the signature is a turnover with a flourish on it."
+   : "Your top traits have no prerequisite beneath them, so the floor here is simply contact quality. Short block, then move on.",
+  traits:floors.length?floors:[lead.t],
+  drills:(floors.length?floors:[lead.t]).reduce(function(a,f){
+   return a.concat(pick(f,1,2,used));},[])});
+
+ phases.push({k:"SIGNATURE",n:"The signature",c:"#E8B04B",
+  why:"The thing you are actually here for. "+top.map(function(o){return TRAIT[o.t].n.toLowerCase();}).join(", ")+". Highest-coupling drills available, because this is the block that has to transfer.",
+  traits:top.map(function(o){return o.t;}),
+  drills:top.reduce(function(a,o){return a.concat(pick(o.t,3,2,used));},[])});
+
+ phases.push({k:"PRESSURE",n:"Under pressure",c:"#D9534F",
+  why:"Same traits, but only drills that reproduce match constraints — external pacing, a decision, an opponent. A skill that works unopposed is not yet a skill.",
+  traits:top.map(function(o){return o.t;}),
+  drills:top.reduce(function(a,o){return a.concat(pick(o.t,5,1,used));},[])});
+
+ // PHYSICAL — held until technique is demonstrably the limiter
+ var leadReps=pillarReps(TRAIT[lead.t].p);
+ var physOpen=leadReps>=PHYS_GATE;
+ phases.push({k:"PHYSICAL",n:"Speed and change of direction",c:"#4F8FCE",
+  locked:!physOpen,
+  why:physOpen
+   ? "You have "+leadReps+" logged reps in "+TRAIT[lead.t].n.toLowerCase()+". The technique exists, so making it available at speed is now the constraint — this is when ladders and bands start paying."
+   : "Held. Speed work earns its place when you can execute the move slowly and it falls apart quickly — that is when technique is the limiter. You have "+leadReps+" logged reps in "+TRAIT[lead.t].n.toLowerCase()+"; this opens at "+PHYS_GATE+". Before that it is fitness wearing a football shirt.",
+  traits:phys.slice(0,2).map(function(o){return o.t;}),
+  drills:physOpen?phys.slice(0,2).reduce(function(a,o){return a.concat(pick(o.t,3,1,used));},[]):[]});
+
+ var lv=b.lever&&LEVER[b.lever];
+ return {profile:prof,top:top,phases:phases,lead:lead,
+         lever:lv||null,
+         sigs:b.players.map(function(p){return PLAYER[p];}).filter(Boolean)};
+}
+
+/* ---- the view ---------------------------------------------------------- */
+function becomeTraitBar(o){
+ var t=TRAIT[o.t];if(!t)return "";
+ return '<div style="margin-top:9px">'+
+  '<div class="row between" style="align-items:baseline">'+
+   '<span style="font-size:var(--t2);font-weight:600">'+esc(t.n)+'</span>'+
+   '<span class="dim" style="font-size:var(--t1)">'+esc((PILLARS[t.p]||{}).n||t.p)+'</span></div>'+
+  '<div style="height:6px;border-radius:3px;background:var(--line2);margin-top:4px;overflow:hidden">'+
+   '<div style="height:100%;width:'+o.pct+'%;background:var(--amber)"></div></div>'+
+ '</div>';
+}
+
+function viewBecome(){
+ var d=el('<div></div>'),b=becomeState();
+
+ d.appendChild(el('<div class="card"><div style="font-size:20px;font-weight:800">Become</div>'+
+  '<div class="note sp">The app used to ask what goes wrong with your game. That finds your worst thing and trains it until it is no longer your worst thing — which produces a player with no holes and no identity. Tell it who you are trying to become instead, and it builds the path to that.</div>'+
+  '<div class="note sp">Pick a role, name up to three players, or do both and let them blend.</div></div>'));
+
+ // archetypes
+ d.appendChild(el('<div class="sec-l">The role</div>'));
+ var ag=el('<div class="list sp"></div>');
+ Object.keys(ARCHE).forEach(function(k){
+  var a=ARCHE[k],on=b.arch===k;
+  var n=el('<button class="card tap" style="text-align:left;width:100%;border-color:'+(on?a.c:"var(--line)")+';'+(on?'background:'+a.c+'14':'')+'">'+
+   '<div class="row between"><div class="row" style="gap:9px">'+
+     '<span style="color:'+a.c+';font-size:16px">'+a.icon+'</span>'+
+     '<b style="font-size:var(--t3)">'+esc(a.n)+'</b></div>'+
+     (on?'<span class="tag" style="background:'+a.c+'22;color:'+a.c+'">CHOSEN</span>':'')+
+   '</div>'+
+   '<div style="font-size:var(--t2);color:'+a.c+';margin-top:2px">'+esc(a.line)+'</div>'+
+   '<div class="note" style="margin-top:4px">'+esc(a.d)+'</div>'+
+   '<div class="dim" style="font-size:var(--t1);margin-top:5px;font-style:italic">'+esc(a.tell)+'</div></button>');
+  n.setAttribute("data-arch",k);ag.appendChild(n);
+ });
+ d.appendChild(ag);
+
+ // players
+ d.appendChild(el('<div class="sec-l">Or name the players · up to three</div>'));
+ var byA={};Object.keys(PLAYER).forEach(function(k){
+  var p=PLAYER[k];(byA[p.a]=byA[p.a]||[]).push(k);});
+ Object.keys(ARCHE).forEach(function(ak){
+  if(!byA[ak])return;
+  var a=ARCHE[ak];
+  var sec=el('<div class="card sp" style="border-left:3px solid '+a.c+'">'+
+   '<div class="dim" style="font-size:var(--t1);font-weight:700;letter-spacing:.07em">'+esc(a.n.toUpperCase())+'</div>'+
+   '<div class="row sp" style="gap:7px;flex-wrap:wrap"></div></div>');
+  var row=sec.querySelector(".row.sp");
+  byA[ak].forEach(function(pid){
+   var p=PLAYER[pid],on=b.players.indexOf(pid)>=0;
+   var n=el('<button class="tap" style="border:1px solid '+(on?a.c:"var(--line2)")+';'+
+    'background:'+(on?a.c+"22":"transparent")+';color:'+(on?a.c:"var(--tx)")+';'+
+    'border-radius:999px;padding:7px 13px;font-size:var(--t2);font-weight:600">'+esc(p.n)+'</button>');
+   n.setAttribute("data-player",pid);row.appendChild(n);
+  });
+  d.appendChild(sec);
+ });
+
+ if(!becomeChosen()){
+  d.appendChild(el('<div class="card2box sp"><div class="muted" style="font-size:var(--t2);line-height:1.5">Pick at least one and the path appears below.</div></div>'));
+  return d;
+ }
+
+ // the lever
+ d.appendChild(el('<div class="sec-l">What do you win with today?</div>'));
+ d.appendChild(el('<div class="card2box"><div class="muted" style="font-size:var(--t2);line-height:1.5">This matters more than it looks. Whatever you currently win with, the signature block takes it away — because a skill that only works while that lever is available has not been built, it has been compensated for. An athletic player beats people with pace while the technique stays unbuilt, and the result tells them they are fine.</div></div>'));
+ var lg=el('<div class="list sp"></div>');
+ Object.keys(LEVER).forEach(function(k){
+  var l=LEVER[k],on=b.lever===k;
+  var n=el('<button class="card2box tap row between" style="text-align:left;width:100%;'+(on?'border-color:var(--amber)':'')+'">'+
+   '<span><b style="font-size:var(--t2)">'+esc(l.n)+'</b>'+
+   '<span class="note" style="display:block">'+esc(l.d)+'</span></span>'+
+   (on?'<span class="tag" style="background:var(--amber)22;color:var(--amber)">SET</span>':'<span class="dim">›</span>')+
+   '</button>');
+  n.setAttribute("data-lever",k);lg.appendChild(n);
+ });
+ d.appendChild(lg);
+
+ var plan=becomePlan();
+ if(!plan)return d;
+
+ // what you are made of
+ d.appendChild(el('<div class="sec-l">What that is made of</div>'));
+ var pc=el('<div class="card"><div class="note">Your choices decomposed into the capabilities they actually depend on, ranked. The curriculum below is built from this order, not from a fixed syllabus.</div></div>');
+ plan.profile.slice(0,8).forEach(function(o){pc.appendChild(el(becomeTraitBar(o)));});
+ d.appendChild(pc);
+
+ if(plan.sigs.length){
+  var sc=el('<div class="card sp" style="border-color:var(--amber)44"><div class="boxh amber">What you are aiming at</div></div>');
+  plan.sigs.forEach(function(p){
+   sc.appendChild(el('<div class="sp" style="border-left:2px solid var(--amber);padding-left:10px;margin-top:9px">'+
+    '<b style="font-size:var(--t2)">'+esc(p.n)+'</b>'+
+    '<div class="muted" style="font-size:var(--t2);line-height:1.4;margin-top:2px">'+esc(p.sig)+'</div></div>'));
+  });
+  d.appendChild(sc);
+ }
+
+ if(plan.lever){
+  d.appendChild(el('<div class="card sp" style="border-color:var(--bad)55">'+
+   '<div class="boxh" style="color:var(--bad)">The constraint · '+esc(plan.lever.n)+'</div>'+
+   '<div style="font-size:var(--t2);line-height:1.45;margin-top:4px">'+esc(plan.lever.kill)+'</div></div>'));
+ }
+
+ // the path
+ d.appendChild(el('<div class="sec-l">The path</div>'));
+ plan.phases.forEach(function(ph,i){
+  var card=el('<div class="card sp" style="border-color:'+ph.c+(ph.locked?'33':'66')+(ph.locked?';opacity:.72':'')+'">'+
+   '<div class="row between"><div class="row" style="gap:9px">'+
+     '<span style="width:22px;height:22px;border-radius:50%;flex:none;background:'+ph.c+'22;color:'+ph.c+';display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800">'+(i+1)+'</span>'+
+     '<b style="font-size:var(--t3)">'+esc(ph.n)+'</b></div>'+
+     (ph.locked?'<span class="tag" style="background:var(--line2);color:var(--mut)">HELD</span>':
+       '<span class="tag" style="background:'+ph.c+'22;color:'+ph.c+'">'+ph.drills.length+' drills</span>')+
+   '</div>'+
+   '<div class="note sp">'+esc(ph.why)+'</div>'+
+   '<div class="list sp"></div></div>');
+  var list=card.querySelector(".list");
+  ph.drills.forEach(function(dr){
+   var c=(typeof coupling==="function")?coupling(dr.id):null;
+   var n=el('<button class="card2box tap row between" style="text-align:left;width:100%">'+
+    '<span><b style="font-size:var(--t2)">'+esc(dr.name)+'</b>'+
+    '<span class="dim" style="font-size:var(--t1);display:block">'+esc((PILLARS[dr.pillar]||{}).n||dr.pillar)+'</span></span>'+
+    (c?'<span class="tag" style="background:'+c.col+'22;color:'+c.col+'">'+c.n+'/6</span>':'<span class="dim">›</span>')+
+    '</button>');
+   n.setAttribute("data-go","drill:"+encodeURIComponent((PILLARS[dr.pillar]||{}).n||dr.pillar)+"|"+encodeURIComponent(dr.name));
+   list.appendChild(n);
+  });
+  if(!ph.drills.length&&!ph.locked)
+   list.appendChild(el('<div class="note">No drill in the bank reaches the required coupling for this block yet.</div>'));
+  d.appendChild(card);
+ });
+
+ d.appendChild(el('<div class="card2box sp"><div class="muted" style="font-size:var(--t1);line-height:1.5">This path is critical-to-quality first, with a floor beneath it — not foundation-first. Training every fundamental to mastery before building a signature is how people spend two years on cone work and never develop a game. The floor exists only to hold the signature up.</div></div>'));
+ return d;
+}
+
+function bindBecome(){
+ document.querySelectorAll("[data-arch]").forEach(function(n){
+  n.addEventListener("click",function(){
+   var k=n.getAttribute("data-arch");
+   becomeSet("arch",becomeState().arch===k?null:k);render();
+  });
+ });
+ document.querySelectorAll("[data-player]").forEach(function(n){
+  n.addEventListener("click",function(){
+   becomeTogglePlayer(n.getAttribute("data-player"));render();
+  });
+ });
+ document.querySelectorAll("[data-lever]").forEach(function(n){
+  n.addEventListener("click",function(){
+   var k=n.getAttribute("data-lever");
+   becomeSet("lever",becomeState().lever===k?null:k);render();
+  });
+ });
+}
+
 /* ---- SKILLS (drill bank) view ---- */
 function viewSkills(){
  var d=el('<div></div>');
@@ -9009,7 +9762,9 @@ function viewDrill(arg){
  return d;
 }
 /* ---- GUIDED SESSION (paced rhythm) ---- */
-var GUIDE={iv:null,idx:0,left:0,running:false};
+/* id is what makes this a session rather than a screen: leaving the route can
+   stop the clock, returning can resume it, and finishing can be recorded. */
+var GUIDE={id:null,iv:null,idx:0,left:0,running:false,done:false,saved:false};
 // resolve a session step to a uniform shape (works for drills AND conditioning)
 function resolveStep(it){
  var min=it[2]||4;
@@ -9021,7 +9776,10 @@ function resolveStep(it){
 }
 function viewGuided(id){
  var s=sessionById(id);if(!s)return el('<div class="card">Session not found.</div>');
- GUIDE.idx=0;GUIDE.running=false;if(GUIDE.iv)clearInterval(GUIDE.iv);
+ if(GUIDE.id!==id){
+  clearInterval(GUIDE.iv);
+  GUIDE={id:id,iv:null,idx:0,left:(resolveStep(s.seq[0]).min||4)*60,running:false,done:false,saved:false};
+ }
  var d=el('<div></div>');
  d.appendChild(el('<div class="card" style="border-color:'+s.color+'55"><div style="font-size:19px;font-weight:800">'+esc(s.name)+'</div><div class="note sp">'+esc(s.desc)+'</div><div class="chip sp">'+s.min+' min · '+s.seq.length+' blocks · guided</div></div>'));
  d.appendChild(el('<div id="gstage" class="sp"></div>'));
@@ -9034,13 +9792,29 @@ function viewGuided(id){
 }
 function renderGuideStage(){
  var s=window.__GUIDE_SESSION;if(!s)return;var stage=$("#gstage");if(!stage)return;
+ if(GUIDE.done){
+  stage.innerHTML='<section class="card pilot"><h2>Session complete</h2><p>'+
+   (GUIDE.saved?"Completion saved on this device.":"The browser could not save this completion.")+'</p>'+
+   '<button class="btn" id="guide-again">Start a new session</button><button class="btn ghost" id="guide-today">Back to Today</button></section>';
+  on("#guide-again","click",function(){GUIDE.id=null;render();});
+  on("#guide-today","click",function(){go("home");});
+  var complete=stage.querySelector("h2");complete.setAttribute("tabindex","-1");complete.focus({preventScroll:true});return;
+ }
  var st=resolveStep(s.seq[GUIDE.idx]);if(!st)return;var p={color:st.color,pillar:st.pillar};
  var mins=st.min||4;
- if(!GUIDE.running)GUIDE.left=mins*60;
+ // GUIDE.left is NOT reset here. Re-rendering mid-block used to wind the clock
+ // back to full, which is what made a theme change reset a running timer.
  var mm=Math.floor(GUIDE.left/60),ss=GUIDE.left%60;
  stage.innerHTML='<div class="card" style="border-color:'+p.color+'66">'+
   '<div class="row between"><span class="tag" style="background:'+p.color+'22;color:'+p.color+'">Block '+(GUIDE.idx+1)+' / '+s.seq.length+'</span><span class="dim" style="font-size:11px">'+esc(p.pillar)+'</span></div>'+
   '<div style="font-size:18px;font-weight:800;margin-top:6px">'+esc(st.name)+'</div>'+
+  // Controls above the demo. Measured on a 390x844 phone, Start used to begin
+  // about 904px down the page -- below the fold, on the session screen.
+  '<div class="guide-controls"><span class="timer" id="gtime" style="font-size:32px;color:var(--tx)">'+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss+'</span>'+
+   '<div class="row" style="gap:5px"><button class="btn sm ghost" id="gPrev"'+(GUIDE.idx===0?" disabled":"")+'>Prev</button>'+
+   '<button class="btn sm" id="gPlay">'+(GUIDE.running?"Pause timer":GUIDE.left<mins*60?"Resume timer":"Start timer")+'</button>'+
+   '<button class="btn sm ghost" id="gNext">'+(GUIDE.idx===s.seq.length-1?"Finish":"Next")+'</button></div></div>'+
+  '<div class="bar sp"><i id="gbar" style="width:0%;background:'+p.color+'"></i></div>'+
   '<div style="margin-top:10px">'+st.demo()+'</div>'+
   '<div class="note sp"><b style="color:var(--tx)">Setup:</b> '+esc(st.setup)+'</div>'+
   '<div class="note" style="margin-top:4px"><b style="color:var(--tx)">Now:</b> '+esc(st.now)+'</div>'+
@@ -9067,9 +9841,6 @@ function renderGuideStage(){
      return '<details><summary>Log this block &mdash; 3 taps</summary><div class="dbody">'+viewRepLog(tk,st.name)+'</div></details>';})()+
   (st.cue?'<div class="sp" style="background:#0d0d0f;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px"><span class="amber">Cue:</span> '+esc(st.cue)+'</div>':'')+
   (st.kind==="drill"?'<button class="btn sm ghost full sp" data-go="drill:'+encodeURIComponent(st.pillar)+'|'+encodeURIComponent(st.name)+'">Open full drill (progression, gem, mastery gate) ›</button>':'<button class="btn sm ghost full sp" data-go="cond:'+st.cid+'">Open full routine ›</button>')+
-  '<div class="row between sp"><span class="timer" id="gtime" style="font-size:34px;color:'+p.color+'">'+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss+'</span>'+
-    '<div class="row" style="gap:6px"><button class="btn sm ghost" id="gPrev">‹ prev</button><button class="btn sm" id="gPlay" style="background:'+p.color+'">'+(GUIDE.running?"❚❚ Pause":"▶ Start")+'</button><button class="btn sm ghost" id="gNext">next ›</button></div></div>'+
-  '<div class="bar sp"><i id="gbar" style="width:0%;background:'+p.color+'"></i></div>'+
  '</div>';
  document.querySelectorAll(".gitem").forEach(function(g){var gi=+g.getAttribute("data-i");g.style.opacity=gi===GUIDE.idx?"1":(gi<GUIDE.idx?"0.4":"0.7");});
  // wire the open-full links inside the stage
@@ -9077,13 +9848,40 @@ function renderGuideStage(){
  (function(){var tk=st.anim||st.demoKey||st.type||st.id;if(tk&&FAULTS[tk])bindRepLog(tk);})();
  var total=mins*60;
  function paint(){var m=Math.floor(GUIDE.left/60),s2=GUIDE.left%60;var t=$("#gtime");if(t)t.textContent=(m<10?"0":"")+m+":"+(s2<10?"0":"")+s2;var b=$("#gbar");if(b)b.style.width=((total-GUIDE.left)/total*100)+"%";}
+ function stop(){clearInterval(GUIDE.iv);GUIDE.iv=null;GUIDE.running=false;}
+ function select(index){
+  if(index<0||index>=s.seq.length)return;
+  stop();GUIDE.idx=index;GUIDE.left=(resolveStep(s.seq[index]).min||4)*60;
+  renderGuideStage();
+ }
+ /* Running the last block out used to produce a toast and nothing else, so a
+    completed session left no trace. It is recorded here, and the record is
+    rolled back if the write fails rather than being claimed. */
+ function finish(){
+  if(GUIDE.done)return;
+  stop();GUIDE.done=true;
+  var log=Array.isArray(S.guidedLog)?S.guidedLog:[],entry={id:s.id,at:Date.now()};
+  S.guidedLog=log.concat([entry]).slice(-200);
+  GUIDE.saved=save();
+  if(!GUIDE.saved)S.guidedLog=log;
+  renderGuideStage();
+ }
  $("#gPlay").addEventListener("click",function(){
-  GUIDE.running=!GUIDE.running;this.innerHTML=GUIDE.running?"❚❚ Pause":"▶ Start";
-  if(GUIDE.running){GUIDE.iv=setInterval(function(){GUIDE.left--;paint();if(GUIDE.left<=0){clearInterval(GUIDE.iv);beep();beep();if(GUIDE.idx<s.seq.length-1){GUIDE.idx++;GUIDE.running=false;renderGuideStage();}else{toast("Session complete — well done");GUIDE.running=false;}}},1000);}
-  else clearInterval(GUIDE.iv);
+  if(GUIDE.running){stop();this.textContent="Resume timer";return;}
+  GUIDE.running=true;this.textContent="Pause timer";
+  GUIDE.iv=setInterval(function(){
+   GUIDE.left--;paint();
+   if(GUIDE.left>0)return;
+   beep();
+   if(GUIDE.idx<s.seq.length-1)select(GUIDE.idx+1);
+   else finish();
+  },1000);
  });
- $("#gNext").addEventListener("click",function(){clearInterval(GUIDE.iv);GUIDE.running=false;if(GUIDE.idx<s.seq.length-1){GUIDE.idx++;renderGuideStage();}});
- $("#gPrev").addEventListener("click",function(){clearInterval(GUIDE.iv);GUIDE.running=false;if(GUIDE.idx>0){GUIDE.idx--;renderGuideStage();}});
+ $("#gNext").addEventListener("click",function(){
+  if(GUIDE.idx<s.seq.length-1)select(GUIDE.idx+1);
+  else finish();
+ });
+ $("#gPrev").addEventListener("click",function(){select(GUIDE.idx-1);});
  paint();
 }
 

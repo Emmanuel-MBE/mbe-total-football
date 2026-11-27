@@ -21,7 +21,7 @@
  * moment the network is not there.
  */
 
-var VERSION = '7.7';
+var VERSION = '7.8';
 var CACHE = 'mbe-total-football-' + VERSION;
 var SHELL = ['./', './index.html', './manifest.webmanifest',
              './icon-192.png', './icon-512.png'];
