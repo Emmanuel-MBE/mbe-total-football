@@ -644,6 +644,24 @@ function scnStops(uid,n,valAt){
  return "@keyframes "+uid+"{"+out.join("")+"}";
 }
 
+/* A caption that does not fit.
+
+   SVG <text> does not wrap and does not shrink. It runs straight off the
+   viewBox and the rest is simply gone — no warning, no overflow, nothing in
+   the console. At the fixed 21px the captions used to carry, anything past
+   about 27 characters was being silently cut, which is the worst possible
+   failure for a line whose whole job is to tell you what to do. Shrink to
+   fit, and if the floor is reached, compress the glyphs the rest of the way
+   so the sentence always arrives whole. */
+function scnCap(t,y,fill){
+ var W=308, fs=21, MIN=12.5, EM=0.565;   // 0.565em per char, bold system stack
+ var est=t.length*fs*EM;
+ if(est>W)fs=Math.max(MIN,Math.floor(fs*W/est*10)/10);
+ var attr=(t.length*fs*EM>W)?' textLength="'+W+'" lengthAdjust="spacingAndGlyphs"':'';
+ return '<text x="16" y="'+y+'" font-size="'+fs+'" font-weight="800" fill="'+fill+
+  '" letter-spacing="-.01em"'+attr+'>'+esc(t)+'</text>';
+}
+
 /* beat = {k:kicker, cap:"CAPTION", cap2:"SECOND LINE", c2:colour,
            you:[x,y], def:[x,y]|null, ball:[x,y]|null, lean:deg,
            arrow:{d:path, c:colour, label:"FAR", dash:bool},
@@ -679,8 +697,8 @@ function scene(id,beats,secs){
   return '<g style="animation:'+uid+'o'+i+' '+total+'s steps(1,end) infinite">'+
    glow+arrow+
    '<text x="16" y="24" font-size="8.5" font-weight="700" fill="'+SCN.warn+'" letter-spacing=".12em">■ '+esc(b.k||("THE MOVE · 0"+(i+1)+"/0"+n))+'</text>'+
-   '<text x="16" y="48" font-size="21" font-weight="800" fill="#fff" letter-spacing="-.01em">'+esc(b.cap||"")+'</text>'+
-   (b.cap2?'<text x="16" y="72" font-size="21" font-weight="800" fill="'+(b.c2||SCN.go)+'" letter-spacing="-.01em">'+esc(b.cap2)+'</text>':'')+
+   scnCap(b.cap||"",48,"#fff")+
+   (b.cap2?scnCap(b.cap2,72,b.c2||SCN.go):"")+
   '</g>';
  }).join("");
 
@@ -5143,7 +5161,7 @@ function bindStart(step){
    are declared here only so the raw template runs. v7.3 and v7.4 both shipped
    reading "7.2" on every screen, because the build stamped BUILTON and left
    APPVER alone — so there was no way to tell a new build from an old one. */
-var BUILTON="01 Dec 21:06";var APPVER="8.0";
+var BUILTON="01 Dec 23:51";var APPVER="8.0";
 var CHANGELOG=[
  {v:"8.0",d:"1 Dec 2026",head:"Eight objectives, forty rungs, one hundred and sixty drills",
   New:[
@@ -5155,7 +5173,8 @@ var CHANGELOG=[
    ["One hundred and sixty animated demonstrations","One per drill, every one on the scene engine. Nothing in the ladder is a static picture of where the cones go."],
    ["Every version, downloadable","The build stamp links to every release, so an older build can be held beside this one instead of trusted from memory."]],
   Fixed:[
-   ["Four objectives had no ladder","Weak foot, press resistance, scanning and finishing had drills in the library but no climb, so the only way to train them was to pick work yourself — which is the thing the ladder exists to stop."]],
+   ["Four objectives had no ladder","Weak foot, press resistance, scanning and finishing had drills in the library but no climb, so the only way to train them was to pick work yourself — which is the thing the ladder exists to stop."],
+   ["Demonstration captions were being cut off","Every caption was drawn at one fixed size, and SVG text neither wraps nor shrinks — anything past about twenty-seven characters simply ran off the edge with no warning. On a phone that meant the instruction stopped mid-word. Captions now size themselves to fit, across all two hundred and nine demonstrations."]],
   Open:[["The benchmark battery is still unrun","The limiter, the staleness check, position fit and the forecast all read an empty array. Thirty minutes of testing turns four engines from decoration into control."],
         ["Match observation","Gate pass rate and benchmark are built. The third route — what happened on Saturday — is not, so “am I better?” still has two answers instead of three."]]},
  {v:"7.9",d:"28 Nov 2026",head:"The ladder — a session that climbs instead of a list that sits there",
